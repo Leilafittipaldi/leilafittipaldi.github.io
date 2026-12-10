@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hackea tu Inteligencia — Leila Fittipaldi</title>
+<meta name="description" content="Programa 1:1 de 90 días para dueños de negocio: duplica tus resultados sin duplicar tus esfuerzos, entrenando tus tres inteligencias (cognitiva, emocional y artificial).">
+<meta property="og:title" content="Hackea tu Inteligencia — Metacoaching 1:1 de 90 días">
+<meta property="og:description" content="Más resultados. Menos esfuerzo. Más vida. Entrena tu algoritmo humano con Leila Fittipaldi.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cabin:wght@400;500;600;700&family=League+Spartan:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --turq:#2AFAD2; --turq-soft:#7ffbe6; --gold:#F4C871; --gold-deep:#E0A94A;
+    --ink:#05100E; --panel:#0f201c; --panel-2:#0b1a17; --line:#1d3a34;
+    --text:#eafff8; --muted:#9fc3ba; --cog:#2AFAD2; --emo:#F4C871; --art:#8ab4ff;
+    --radius:18px; --maxw:860px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--text);font-family:"Cabin",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden}
+  .bg{position:fixed;inset:0;z-index:-2;background:
+      radial-gradient(1000px 560px at 50% -10%, rgba(42,250,210,.14), transparent 60%),
+      radial-gradient(820px 560px at 110% 8%, rgba(244,200,113,.09), transparent 55%),var(--ink);}
+  .bg-grid{position:fixed;inset:0;z-index:-1;opacity:.04;pointer-events:none;
+    background-image:linear-gradient(var(--turq) 1px,transparent 1px),linear-gradient(90deg,var(--turq) 1px,transparent 1px);
+    background-size:46px 46px;mask-image:radial-gradient(circle at 50% 12%,#000,transparent 70%)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  h1,h2,h3,h4{font-family:"League Spartan",sans-serif;line-height:1.04;letter-spacing:-.01em}
+  .turq{color:var(--turq)} .gold{color:var(--gold)} .muted{color:var(--muted)}
+  section{padding:54px 0}
+  .sect-eyebrow{font-family:"League Spartan";font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:var(--turq);margin-bottom:10px;text-align:center}
+  .sect-title{font-size:clamp(28px,6vw,42px);font-weight:900;text-align:center;margin-bottom:10px}
+  .sect-lead{color:var(--muted);text-align:center;max-width:46ch;margin:0 auto 30px;font-size:17px}
+
+  .pill{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink);
+    background:linear-gradient(90deg,var(--turq),var(--turq-soft));padding:7px 15px;border-radius:999px;letter-spacing:.03em;text-transform:uppercase}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-family:"League Spartan",sans-serif;font-weight:800;font-size:19px;color:var(--ink);
+    background:linear-gradient(90deg,var(--turq),#3dffd9);border:0;border-radius:14px;padding:17px 28px;cursor:pointer;
+    text-decoration:none;box-shadow:0 12px 34px rgba(42,250,210,.28);transition:transform .12s,box-shadow .12s;white-space:normal;text-align:center;line-height:1.1}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;color:var(--text);border:1.6px solid var(--line);box-shadow:none;font-size:16px}
+  .btn.gold{background:linear-gradient(90deg,var(--gold),#ffd98a);box-shadow:0 12px 34px rgba(244,200,113,.22)}
+  .btn.full{display:flex;width:100%}
+  .card{background:linear-gradient(180deg,var(--panel),rgba(10,20,18,.55));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .emblem{width:58px;height:58px}
+
+  /* HERO */
+  .hero{padding:40px 0 20px;text-align:center}
+  .hero h1{font-size:clamp(36px,8.6vw,66px);font-weight:900;margin:18px auto 14px;max-width:16ch}
+  .hero .sub{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:40ch;margin:0 auto 10px}
+  .hero .promise{font-family:"League Spartan";font-weight:800;font-size:clamp(18px,3vw,24px);margin:16px 0 26px}
+  .hero .promise b{color:var(--turq)}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+  .authority{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:13.5px;margin-top:24px}
+  .authority b{display:block;color:var(--turq);font-family:"Bebas Neue";font-size:30px;letter-spacing:.02em;line-height:1}
+  .trust{color:var(--muted);font-size:13px;margin-top:8px}
+
+  /* identificación */
+  .painquote{font-family:"League Spartan";font-weight:900;font-size:clamp(24px,5.4vw,38px);text-align:center;max-width:20ch;margin:0 auto 8px;line-height:1.08}
+  .table2{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:24px}
+  .table2 .th{background:var(--panel-2);font-family:"League Spartan";font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:13px;padding:14px 16px}
+  .table2 .th.r{color:var(--turq)}
+  .table2 .td{padding:14px 16px;border-top:1px solid var(--line);font-size:15.5px}
+  .table2 .td.r{color:var(--turq)}
+  .table2 .c2{border-left:1px solid var(--line)}
+
+  /* three intelligences */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .icard{text-align:center}
+  .icard .ic{font-size:40px;line-height:1;margin-bottom:8px}
+  .icard h3{font-size:22px;margin-bottom:8px}
+  .icard p{color:var(--muted);font-size:14.5px}
+  .icard.cog h3{color:var(--cog)} .icard.emo h3{color:var(--emo)} .icard.art h3{color:var(--art)}
+
+  /* concept: hybrid image + intelligences */
+  .concept-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:30px;align-items:center;margin-top:10px}
+  .concept-img .photoframe{margin:0}
+  .concept-img .photoframe::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 70px rgba(42,250,210,.18);pointer-events:none;border-radius:18px}
+  .concept-list{display:grid;gap:14px}
+  .irow{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(180deg,var(--panel),rgba(10,20,18,.55));border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .irow .iicon{width:40px;height:40px;margin:2px 0 0;flex:none}
+  .irow h3{font-size:20px;margin-bottom:3px}
+  .irow p{color:var(--muted);font-size:14.5px}
+  .irow.cog h3{color:var(--cog)} .irow.cog .iicon{color:var(--cog)}
+  .irow.emo h3{color:var(--emo)} .irow.emo .iicon{color:var(--emo)}
+  .irow.art h3{color:var(--art)} .irow.art .iicon{color:var(--art)}
+  @media(max-width:700px){
+    .concept-grid{grid-template-columns:1fr;gap:18px}
+    .concept-img{max-width:330px;margin:0 auto}
+  }
+
+  /* offer box */
+  .offer{border:1.5px solid var(--turq);border-radius:22px;padding:26px;background:
+      linear-gradient(180deg,rgba(42,250,210,.08),rgba(10,20,18,.4))}
+  .offer .tag{display:inline-block;margin-bottom:10px}
+  .offer ul{list-style:none;margin:16px 0 0;display:grid;gap:12px}
+  .offer li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+  .offer li .ck{color:var(--turq);font-weight:900;flex:none}
+  .dualres{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  .dualres .d{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  .dualres .d .e{font-size:30px}
+  .dualres .d h4{font-size:17px;margin:6px 0 4px}
+  .dualres .d p{color:var(--muted);font-size:13.5px}
+
+  /* phases timeline */
+  .phases{display:grid;gap:16px}
+  .phase{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+  .phase .num{font-family:"Bebas Neue";font-size:38px;color:var(--ink);background:linear-gradient(90deg,var(--turq),var(--gold));
+    width:64px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}
+  .phase h3{font-size:21px;margin-bottom:2px}
+  .phase .days{font-family:"League Spartan";font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:12.5px;color:var(--turq);margin-bottom:5px}
+  .phase p{color:var(--muted);font-size:15px}
+
+  /* sessions grid */
+  .sessions{display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:s}
+  .sess{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+  .sess .sn{font-family:"Bebas Neue";font-size:24px;color:var(--turq);flex:none;width:28px}
+  .sess span{font-weight:600;font-size:15px}
+
+  /* deliverables */
+  .delivs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .deliv{display:flex;gap:11px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .deliv .de{font-size:22px;flex:none}
+  .deliv b{font-weight:700;font-size:15px;display:block}
+  .deliv small{color:var(--muted);font-size:13px}
+
+  /* para quién */
+  .fit{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .fit .col{border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .fit .col.yes{border-color:rgba(42,250,210,.5)}
+  .fit .col h3{font-size:19px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .fit .col.yes h3{color:var(--turq)} .fit .col.no h3{color:var(--muted)}
+  .fit ul{list-style:none;display:grid;gap:9px}
+  .fit li{font-size:14.5px;display:flex;gap:9px;align-items:flex-start}
+  .fit li .m{flex:none;font-weight:900}
+  .fit .yes li .m{color:var(--turq)} .fit .no li .m{color:#5f7a73}
+
+  /* price */
+  .price{text-align:center;border:1.5px solid var(--line);border-radius:22px;padding:30px 24px;background:linear-gradient(180deg,var(--panel),rgba(10,20,18,.5))}
+  .price .amount{font-family:"Bebas Neue";font-size:clamp(56px,14vw,88px);line-height:.9;letter-spacing:.01em}
+  .price .amount small{font-size:26px;color:var(--muted)}
+  .price .opts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:16px 0 22px}
+  .price .opt{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-size:15px}
+  .price .opt b{color:var(--turq)}
+
+  /* integrity */
+  .integrity{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+  .integrity .box{border:1px solid var(--line);border-radius:14px;padding:18px}
+  .integrity h4{font-size:15px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;font-family:"League Spartan";font-weight:800}
+  .integrity .si h4{color:var(--turq)} .integrity .no h4{color:var(--muted)}
+  .integrity ul{list-style:none;display:grid;gap:8px} .integrity li{font-size:14px;color:var(--muted)}
+
+  /* testimonials — reales, ya publicados en video (casos de éxito) */
+  .testi{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .tcard{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:linear-gradient(180deg,var(--panel),rgba(10,20,18,.5));display:flex;flex-direction:column}
+  .tcard p{font-size:16px;font-style:italic;margin:0}
+  .tcard .who{margin-top:12px;font-weight:700;font-size:14px;color:var(--turq)}
+  .tcard .vlink{margin-top:10px;font-size:12.5px;color:var(--muted);text-decoration:none;align-self:flex-start;border-bottom:1px solid var(--line)}
+  .tcard .vlink:hover{color:var(--turq)}
+
+  /* faq */
+  .faq details{border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px;background:var(--panel)}
+  .faq summary{cursor:pointer;font-family:"League Spartan";font-weight:700;font-size:17px;padding:14px 0;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";float:right;color:var(--turq);font-size:22px;line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{color:var(--muted);font-size:15px;padding:0 0 16px}
+
+  /* final cta */
+  .finalcta{text-align:center;border:1.5px solid var(--turq);border-radius:24px;padding:40px 24px;background:
+      radial-gradient(600px 300px at 50% 0%,rgba(42,250,210,.12),transparent 70%),linear-gradient(180deg,var(--panel),rgba(10,20,18,.5))}
+  .finalcta h2{font-size:clamp(28px,6.4vw,44px);font-weight:900;max-width:18ch;margin:14px auto 10px}
+  footer{padding:40px 20px 56px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:20px}
+
+  @media(max-width:620px){
+    .grid3{grid-template-columns:1fr} .sessions{grid-template-columns:1fr}
+    .delivs{grid-template-columns:1fr} .fit{grid-template-columns:1fr}
+    .dualres{grid-template-columns:1fr} .integrity{grid-template-columns:1fr} .testi{grid-template-columns:1fr}
+    .table2{grid-template-columns:1fr} .table2 .c2{border-left:0}
+    section{padding:44px 0}
+    .hero-grid{grid-template-columns:1fr;gap:4px;text-align:center}
+    .hero-copy h1,.hero-copy .sub,.hero-copy .promise,.hero-copy .trust{text-align:center}
+    .hero-copy .cta-row{justify-content:center}
+    .hero-photo{order:-1;max-width:300px;margin:0 auto 6px}
+    .bandstats{gap:22px}
+  }
+
+  /* hero 2-col + portrait */
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:36px;align-items:center;text-align:left;padding-top:8px}
+  .hero-copy h1{text-align:left;margin:14px 0 14px;max-width:none}
+  .hero-copy .sub{margin:0 0 10px;max-width:none}
+  .hero-copy .promise{text-align:left}
+  .hero-copy .cta-row{justify-content:flex-start}
+  .hero-copy .trust{text-align:left}
+  .portrait{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .portrait::before{content:"";position:absolute;inset:0;z-index:1;border-radius:22px;box-shadow:inset 0 0 0 1px rgba(42,250,210,.25)}
+  .portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(5,16,14,.55));pointer-events:none}
+  .portrait img{display:block;width:100%;height:auto}
+  .portrait-badge{position:absolute;left:14px;bottom:14px;z-index:3;display:flex;align-items:center;gap:10px;background:rgba(5,16,14,.72);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+  .portrait-badge .emblem{width:32px;height:32px}
+  .portrait-badge b{display:block;font-family:"League Spartan";font-weight:800;font-size:15px;line-height:1.1}
+  .portrait-badge span{color:var(--muted);font-size:12px}
+
+  /* full-bleed photo band */
+  .fullbleed{width:100vw;margin-left:calc(50% - 50vw)}
+  .band{position:relative;padding:0;margin:40px 0}
+  .band::before{content:"";position:absolute;inset:0;background:var(--bg) center 30%/cover no-repeat}
+  .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,16,14,.6),rgba(5,16,14,.8))}
+  .band-inner{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:46px 22px;text-align:center}
+  .band-kicker{font-family:"League Spartan";font-weight:800;font-size:clamp(20px,4.2vw,30px);max-width:24ch;margin:0 auto 26px;line-height:1.1}
+  .bandstats{display:flex;gap:30px;justify-content:center;flex-wrap:wrap}
+  .bandstats div{text-align:center}
+  .bandstats b{display:block;color:var(--turq);font-family:"Bebas Neue";font-size:clamp(36px,9vw,54px);line-height:1}
+  .bandstats span{color:#cfeee6;font-size:13px}
+
+  /* custom intelligence icons */
+  .iicon{width:46px;height:46px;margin:0 auto 10px;display:block}
+  .icard.cog .iicon{color:var(--cog)} .icard.emo .iicon{color:var(--emo)} .icard.art .iicon{color:var(--art)}
+
+  /* phase connecting rail */
+  .phases{position:relative}
+  .phases::before{content:"";position:absolute;left:31px;top:46px;bottom:46px;width:2px;background:linear-gradient(var(--turq),var(--gold));opacity:.35}
+  .phase{position:relative}
+
+  /* framed photo */
+  .photoframe{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.4);margin-bottom:14px;position:relative}
+  .photoframe img{display:block;width:100%;height:auto}
+  .photoframe .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;background:linear-gradient(transparent,rgba(5,16,14,.85));font-size:13.5px;color:#cfeee6}
+
+  @media(max-width:700px){
+    .hero-grid{grid-template-columns:1fr !important;gap:6px;text-align:center}
+    .hero-copy h1,.hero-copy .sub,.hero-copy .promise,.hero-copy .trust{text-align:center}
+    .hero-copy .cta-row{justify-content:center}
+    .hero-photo{order:-1;max-width:300px;margin:0 auto 10px}
+  }
+
+  /* sticky bar */
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(5,16,14,.92);
+    backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:11px 16px;display:flex;gap:12px;align-items:center;justify-content:center;transform:translateY(120%);transition:transform .3s}
+  .sticky.on{transform:none}
+  .sticky .lbl{font-weight:700;font-size:14px}
+  .sticky .lbl b{color:var(--turq)}
+  .sticky .btn{padding:12px 18px;font-size:16px}
+  @media(max-width:560px){.sticky .lbl{display:none}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="bg-grid"></div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <g id="ah-emblem">
+    <circle cx="32" cy="32" r="30" fill="none" stroke="#1d3a34" stroke-width="1.5"/>
+    <path d="M32 12c-7 0-12 5-12 12 0 3 1 5 2 7-2 2-3 4-3 7 0 6 5 10 11 10V12z" fill="none" stroke="#F4C871" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M32 12c7 0 12 5 12 12 0 3-1 5-2 7 2 2 3 4 3 7 0 6-5 10-11 10V12z" fill="none" stroke="#2AFAD2" stroke-width="2.2" stroke-linejoin="round"/>
+    <line x1="44" y1="20" x2="52" y2="20" stroke="#2AFAD2" stroke-width="1.6"/><circle cx="54" cy="20" r="2" fill="#2AFAD2"/>
+    <line x1="45" y1="30" x2="51" y2="30" stroke="#2AFAD2" stroke-width="1.6"/><circle cx="53" cy="30" r="2" fill="#2AFAD2"/>
+    <line x1="44" y1="40" x2="50" y2="40" stroke="#2AFAD2" stroke-width="1.6"/><circle cx="52" cy="40" r="2" fill="#2AFAD2"/>
+    <path d="M32 36c-2.4-2.6-6-2-6 1.4 0 2.4 2.6 4.2 6 6.6 3.4-2.4 6-4.2 6-6.6 0-3.4-3.6-4-6-1.4z" fill="#2AFAD2"/>
+  </g>
+</defs></svg>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="pill">Metacoaching privado · 90 días · 1:1</span>
+        <h1>Todos tenemos un algoritmo humano. Pero no todos lo tenemos <span class="turq">programado para el éxito.</span></h1>
+        <p class="sub"><b>Hackea tu Inteligencia</b> — un programa 1:1 para dueños de negocio que ya la hacen, pero cargan todo sobre sus hombros.</p>
+        <p class="promise">Duplica tus resultados, <b>no tus esfuerzos.</b><br><span class="muted" style="font-weight:600">Más resultados. Menos esfuerzo. Más vida.</span></p>
+        <div class="cta-row">
+          <a class="btn" data-cta="hc">Haz tu Human Check gratis →</a>
+          <a class="btn ghost" data-cta="call">Agenda una sesión estratégica</a>
+        </div>
+        <p class="trust">Empieza por el diagnóstico. Sin compromiso.</p>
+      </div>
+      <div class="hero-photo">
+        <div class="portrait">
+          <img src="img/leila-oficial.jpg" alt="Leila Fittipaldi, metacoach en inteligencia humana y artificial" width="1000" height="1465">
+          <div class="portrait-badge"><svg class="emblem" viewBox="0 0 64 64"><use href="#ah-emblem"/></svg><div><b>Leila Fittipaldi</b><span>Metacoach · IA + IE</span></div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANDA ESCENARIO (a sangre) -->
+  <section class="band fullbleed" style="--bg:url('img/escenario.jpg')">
+    <div class="band-inner">
+      <p class="band-kicker">Del escenario, frente a cientos de personas… al <span class="turq">1:1 contigo</span>.</p>
+      <div class="bandstats">
+        <div><b>13</b><span>años formando</span></div>
+        <div><b>+1,000</b><span>personas</span></div>
+        <div><b>27</b><span>países</span></div>
+        <div><b>3</b><span>inteligencias</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDENTIFICACIÓN -->
+  <section>
+    <p class="painquote">Emprendiste para ser libre. Ahora tienes un <span class="gold">jefe insoportable</span>: tú.</p>
+    <p class="sect-lead">El mundo va a mil y no tienes que aprenderlo todo, pero sí aprender a evolucionar. Esto es lo que probablemente estás viviendo.</p>
+    <div class="table2">
+      <div class="th">Lo que vives hoy</div><div class="th r c2">Lo que quieres recuperar</div>
+      <div class="td">El mundo va a mil y esperas el momento perfecto</div><div class="td r c2">Decidir y actuar con criterio</div>
+      <div class="td">El negocio funciona, pero no puedes desconectarte</div><div class="td r c2">Libertad personal y confianza</div>
+      <div class="td">Acumulas experiencia e información</div><div class="td r c2">Sabiduría aplicada y resultados</div>
+      <div class="td">Sientes culpa al descansar y necesitas controlar todo</div><div class="td r c2">Autoliderazgo y límites</div>
+      <div class="td">Te agobias con cada novedad tecnológica</div><div class="td r c2">Usar la IA con criterio, sin saturarte</div>
+      <div class="td">Temes quedarte obsoleto o perder oportunidades</div><div class="td r c2">Adaptabilidad y autonomía</div>
+    </div>
+  </section>
+
+  <!-- CONCEPTO / 3 INTELIGENCIAS -->
+  <section>
+    <div class="sect-eyebrow">El concepto</div>
+    <h2 class="sect-title">Tu <span class="turq">Algoritmo Humano</span></h2>
+    <p class="sect-lead">En un mundo obsesionado con perfeccionar la inteligencia artificial, mi trabajo es potenciar la tuya. Entrenamos tres inteligencias, juntas y desde el día uno.</p>
+    <div class="concept-grid">
+      <div class="concept-img">
+        <div class="photoframe">
+          <img src="img/algoritmo-humano.jpg" alt="Algoritmo Humano: cerebro humano dorado, mitad robótica turquesa y corazón luminoso" width="432" height="703" loading="lazy">
+        </div>
+      </div>
+      <div class="concept-list">
+        <div class="irow cog">
+          <svg class="iicon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c-6 0-10 4-10 9 0 2 .7 3.7 1.8 5C13 23 12 25 12 28c0 5 4 8 9 8"/><path d="M24 8c6 0 10 4 10 9 0 2-.7 3.7-1.8 5C35 23 36 25 36 28c0 5-4 8-9 8"/><line x1="24" y1="8" x2="24" y2="40"/><circle cx="18.5" cy="19" r="1.4" fill="currentColor" stroke="none"/><circle cx="29.5" cy="24" r="1.4" fill="currentColor" stroke="none"/></svg>
+          <div><h3>Cognitiva</h3><p>Pensamiento crítico, aprendizaje, flexibilidad y decisiones con criterio.</p></div>
+        </div>
+        <div class="irow emo">
+          <svg class="iicon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40C10 31 8 23 8 18a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 5-2 13-16 22z"/></svg>
+          <div><h3>Emocional</h3><p>Autorregulación, incertidumbre, conversaciones difíciles, límites sin culpa.</p></div>
+        </div>
+        <div class="irow art">
+          <svg class="iicon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="15" width="18" height="18" rx="3"/><rect x="21" y="21" width="6" height="6"/><line x1="18" y1="9" x2="18" y2="15"/><line x1="30" y1="9" x2="30" y2="15"/><line x1="18" y1="33" x2="18" y2="39"/><line x1="30" y1="33" x2="30" y2="39"/><line x1="9" y1="18" x2="15" y2="18"/><line x1="9" y1="30" x2="15" y2="30"/><line x1="33" y1="18" x2="39" y2="18"/><line x1="33" y1="30" x2="39" y2="30"/></svg>
+          <div><h3>Artificial</h3><p>Criterio tecnológico, IA generativa y automatización para recuperar tiempo.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTA -->
+  <section>
+    <div class="sect-eyebrow">El programa</div>
+    <h2 class="sect-title">Qué incluye <span class="turq">Hackea tu Inteligencia</span></h2>
+    <div class="offer">
+      <span class="pill tag">Una oferta · dos resultados</span>
+      <p style="font-size:17px">90 días de metacoaching individual contigo y conmigo. Desde la primera sesión acordamos una <b>meta económica</b> y una <b>meta de vida</b>, con punto de partida y criterios para medir avance.</p>
+      <ul>
+        <li><span class="ck">✓</span><span><b>8 sesiones privadas</b> de 60 minutos, 1:1, en 90 días.</span></li>
+        <li><span class="ck">✓</span><span><b>Human Check</b> y mapa de tus patrones de pensamiento, emoción y comportamiento.</span></li>
+        <li><span class="ck">✓</span><span><b>Seguimiento semanal acotado</b> entre sesiones.</span></li>
+        <li><span class="ck">✓</span><span><b>Prácticas con IA</b> aplicadas a problemas reales de tu negocio.</span></li>
+        <li><span class="ck">✓</span><span><b>Contrato del doble resultado</b>: tu meta económica y tu meta de vida, medibles.</span></li>
+      </ul>
+      <div class="dualres">
+        <div class="d"><div class="e">📈</div><h4>Crecimiento económico</h4><p>Más resultados en tu negocio, con decisiones y ejecución más claras.</p></div>
+        <div class="d"><div class="e">🌱</div><h4>Más disfrute de la vida</h4><p>Recuperar tiempo, foco y libertad sin quedarte atrás.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO / FASES -->
+  <section>
+    <div class="sect-eyebrow">El proceso</div>
+    <h2 class="sect-title">90 días en <span class="turq">tres fases</span></h2>
+    <div class="phases">
+      <div class="phase"><div class="num">1</div><div><div class="days">Días 1-30 · 4 sesiones</div><h3>Destrabar</h3><p>Diagnóstico, mapa de patrones, decisiones pendientes y primeras acciones. Aquí sueltas lo que te tiene estancado.</p></div></div>
+      <div class="phase"><div class="num">2</div><div><div class="days">Días 31-60 · 2 sesiones</div><h3>Expandir</h3><p>Comunicación, liderazgo, ejecución y las herramientas tecnológicas que amplifican tus capacidades.</p></div></div>
+      <div class="phase"><div class="num">3</div><div><div class="days">Días 61-90 · 2 sesiones</div><h3>Sostener</h3><p>Probar tus nuevas conductas bajo presión, consolidar autonomía y dejarte un plan de continuidad.</p></div></div>
+    </div>
+
+    <h3 style="text-align:center;font-size:20px;margin:34px 0 16px">Las 8 sesiones</h3>
+    <div class="sessions">
+      <div class="sess"><span class="sn">1</span><span>Mapa de tu próximo nivel</span></div>
+      <div class="sess"><span class="sn">2</span><span>Tu algoritmo actual</span></div>
+      <div class="sess"><span class="sn">3</span><span>El precio del éxito</span></div>
+      <div class="sess"><span class="sn">4</span><span>Deja de negociar contigo</span></div>
+      <div class="sess"><span class="sn">5</span><span>Conversaciones que transforman</span></div>
+      <div class="sess"><span class="sn">6</span><span>Inteligencia aumentada</span></div>
+      <div class="sess"><span class="sn">7</span><span>Sostener el siguiente nivel</span></div>
+      <div class="sess"><span class="sn">8</span><span>Tu nuevo algoritmo humano</span></div>
+    </div>
+  </section>
+
+  <!-- ENTREGABLES -->
+  <section>
+    <div class="sect-eyebrow">Te llevas</div>
+    <h2 class="sect-title">Lo que queda <span class="turq">en tus manos</span></h2>
+    <div class="delivs">
+      <div class="deliv"><span class="de">🧭</span><div><b>Diagnóstico y mapa de patrones</b><small>Tu punto de partida, claro y medible.</small></div></div>
+      <div class="deliv"><span class="de">📜</span><div><b>Contrato del doble resultado</b><small>Tu meta económica y tu meta de vida.</small></div></div>
+      <div class="deliv"><span class="de">📔</span><div><b>Bitácora de proceso</b><small>Tu avance sesión a sesión.</small></div></div>
+      <div class="deliv"><span class="de">🤖</span><div><b>Copiloto de IA personalizado</b><small>Con instrucciones hechas para ti.</small></div></div>
+      <div class="deliv"><span class="de">📊</span><div><b>Tablero de progreso</b><small>Días 1, 30, 60 y 90.</small></div></div>
+      <div class="deliv"><span class="de">📘</span><div><b>Manual de operación personal</b><small>Para sostener tu nuevo algoritmo.</small></div></div>
+    </div>
+  </section>
+
+  <!-- PARA QUIÉN -->
+  <section>
+    <div class="sect-eyebrow">¿Es para ti?</div>
+    <h2 class="sect-title">Para quién sí, para quién no</h2>
+    <div class="fit">
+      <div class="col yes">
+        <h3>✦ Es para ti si…</h3>
+        <ul>
+          <li><span class="m">✓</span><span>Tienes un negocio en funcionamiento, con clientes y trayectoria.</span></li>
+          <li><span class="m">✓</span><span>Reconoces el problema y quieres cambiar cómo piensas, sientes y lideras.</span></li>
+          <li><span class="m">✓</span><span>Estás dispuesto a entrenar y practicar, no solo a escuchar.</span></li>
+          <li><span class="m">✓</span><span>Tienes tiempo para participar y voluntad de invertir en ti.</span></li>
+        </ul>
+      </div>
+      <div class="col no">
+        <h3>✕ No es para ti si…</h3>
+        <ul>
+          <li><span class="m">✕</span><span>Buscas consultoría de negocios o que alguien opere tu empresa.</span></li>
+          <li><span class="m">✕</span><span>Buscas financiación o soluciones tecnológicas hechas por terceros.</span></li>
+          <li><span class="m">✕</span><span>Buscas terapia o atención clínica.</span></li>
+          <li><span class="m">✕</span><span>No quieres cambiar tus hábitos ni practicar entre sesiones.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRECIO -->
+  <section>
+    <div class="price">
+      <div class="sect-eyebrow">La inversión</div>
+      <div class="amount">3,000<small> USD</small></div>
+      <p class="muted" style="margin-top:6px">El programa completo de 90 días.</p>
+      <div class="opts">
+        <div class="opt">3 mensualidades de <b>1,000 USD</b></div>
+        <div class="opt">o <b>2,700 USD</b> de contado</div>
+      </div>
+      <a class="btn" data-cta="hc">Haz tu Human Check gratis →</a>
+      <p class="trust">Primero el diagnóstico y una sesión estratégica para ver si hay encaje. Sin presión.</p>
+    </div>
+  </section>
+
+  <!-- INTEGRIDAD -->
+  <section>
+    <div class="sect-eyebrow">Hablemos claro</div>
+    <h2 class="sect-title">Lo que <span class="turq">sí</span> y lo que <span class="muted">no</span></h2>
+    <p class="sect-lead">Prefiero decírtelo antes. Esto es coaching de la persona, no una promesa mágica.</p>
+    <div class="integrity">
+      <div class="box si"><h4>Lo que sí hago</h4><ul>
+        <li>· Acompañarte a pensar, sentir y liderar distinto.</li>
+        <li>· Integrar tus tres inteligencias desde el inicio.</li>
+        <li>· Darte criterios para medir tu propio avance.</li>
+        <li>· Entrenarte para sostener el cambio bajo presión.</li>
+      </ul></div>
+      <div class="box no"><h4>Lo que no prometo</h4><ul>
+        <li>· Garantizar un nivel de ingresos: eso depende de ti y tu mercado.</li>
+        <li>· Cambiar a terceros ni operar tu negocio por ti.</li>
+        <li>· "Transformar tu cerebro" en un plazo fijo.</li>
+        <li>· Resultados sin tu práctica entre sesiones.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- PRUEBA SOCIAL -->
+  <section>
+    <div class="sect-eyebrow">Historias reales</div>
+    <h2 class="sect-title">Dueños de negocio que <span class="turq">trabajaron con Leila</span></h2>
+    <p class="sect-lead">No son testimoniales guionizados. Son personas que dejaron de cargar todo solas y volvieron a liderar —su negocio y su vida.</p>
+    <div class="photoframe">
+      <img src="img/multitud.jpg" alt="Leila Fittipaldi frente a un auditorio lleno" width="960" height="720" loading="lazy">
+      <div class="cap">Escenarios llenos en México y 27 países. La misma esencia, ahora 1:1 contigo.</div>
+    </div>
+    <div class="testi">
+      <div class="tcard"><p>«El coaching ha sido la mejor decisión de mi vida.»</p><div class="who">— Fabi · Salón de belleza · 16 años</div><a class="vlink" href="https://www.youtube.com/watch?v=ahY3CDlHelg" target="_blank" rel="noopener">Ver su historia en video →</a></div>
+      <div class="tcard"><p>«Cuesta más pensarlo que hacerlo.»</p><div class="who">— Manuel · Empresa de tecnología</div><a class="vlink" href="https://www.youtube.com/watch?v=Rf9nxsaqn30" target="_blank" rel="noopener">Ver su historia en video →</a></div>
+      <div class="tcard"><p>«Me sirvió para sacar el líder que tenía adentro.»</p><div class="who">— Carlos · Odontólogo · CDMX</div><a class="vlink" href="https://www.youtube.com/watch?v=73GT-X-KUEM" target="_blank" rel="noopener">Ver su historia en video →</a></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="sect-eyebrow">Dudas</div>
+    <h2 class="sect-title">Preguntas frecuentes</h2>
+    <details><summary>¿Esto es terapia?</summary><p>No. Es metacoaching: trabajamos tus hábitos de pensamiento, emoción y uso de la tecnología aplicados a tu negocio y tu vida. No sustituye atención psicológica ni médica.</p></details>
+    <details><summary>¿Necesito saber de IA?</summary><p>No. Parte del programa es justamente aprender a usar la IA con criterio, sin saturarte, para recuperar tiempo. Empezamos donde estás.</p></details>
+    <details><summary>¿Cómo empiezo?</summary><p>Con el Human Check: un autodiagnóstico de 3 minutos. Según tu resultado, agendamos una sesión estratégica de 25-35 min para ver si hay encaje antes de cualquier compromiso.</p></details>
+    <details><summary>¿Y si no es para mí?</summary><p>En la sesión estratégica lo vemos juntos con honestidad. Si no encajas, te lo digo y te oriento hacia lo que sí te sirve.</p></details>
+    <details><summary>¿En cuánto tiempo veo cambios?</summary><p>Depende de ti y de tu práctica. El programa dura 90 días y medimos tu avance en los días 1, 30, 60 y 90. No garantizo cifras ni plazos fijos.</p></details>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section>
+    <div class="finalcta">
+      <svg class="emblem" viewBox="0 0 64 64" style="margin:0 auto;display:block"><use href="#ah-emblem"/></svg>
+      <h2>El futuro también se entrena. <span class="turq">Empieza hoy.</span></h2>
+      <p class="muted" style="max-width:34ch;margin:0 auto 22px">Haz tu Human Check gratis y descubre qué inteligencia entrenar primero.</p>
+      <div class="cta-row">
+        <a class="btn" data-cta="hc">Haz tu Human Check →</a>
+        <a class="btn ghost" data-cta="call">Agenda tu sesión estratégica</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <strong>Leila Fittipaldi</strong> — Metacoach en inteligencia humana y artificial.<br>
+    Algoritmo Humano · Hackea tu Inteligencia · Human Check<br>
+    <span style="font-size:12px;color:#6f8d85">El futuro también se entrena.</span>
+  </div>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky" id="sticky">
+  <span class="lbl">Hackea tu Inteligencia · <b>3,000 USD</b></span>
+  <a class="btn" data-cta="hc">Haz tu Human Check →</a>
+</div>
+
+<script>
+/* ======================= CONFIG ======================= */
+// A dónde va el botón principal. Déjalo apuntando al Human Check (entrada del embudo).
+const HUMAN_CHECK_URL = "https://leilafittipaldi.com/human-check/"; // Human Check en el mismo sitio (GitHub Pages)
+// Sesión estratégica: WhatsApp (solo dígitos con lada) O un link de agenda. Usa uno.
+const WHATSAPP = "";       // ej. "5212211229846"
+const AGENDA_URL = "https://lac.laacademiadelcoach.com/sesion-con-leila";  // página de reserva de la sesión
+
+const waMsg = "Hola Leila 👋 vengo de la página de Hackea tu Inteligencia y quiero agendar una sesión estratégica.";
+function hcHref(){ return (HUMAN_CHECK_URL && HUMAN_CHECK_URL.indexOf('TU-HUMAN-CHECK')<0) ? HUMAN_CHECK_URL : null; }
+function callHref(){ if(WHATSAPP) return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(waMsg)}`; if(AGENDA_URL) return AGENDA_URL; return null; }
+
+document.querySelectorAll('[data-cta]').forEach(a=>{
+  const type=a.getAttribute('data-cta');
+  const href = type==='hc'? hcHref() : callHref();
+  if(href){ a.href=href; if(type==='hc'||href.indexOf('http')===0){ a.target='_blank'; a.rel='noopener'; } }
+  else { a.href='#'; a.addEventListener('click',e=>{e.preventDefault();
+    alert(type==='hc' ? 'Configura HUMAN_CHECK_URL en el código con la URL pública del Human Check.' : 'Configura WHATSAPP o AGENDA_URL en el código para activar este botón.');}); }
+});
+
+// sticky bar after hero
+const sticky=document.getElementById('sticky');
+const hero=document.querySelector('.hero');
+addEventListener('scroll',()=>{ sticky.classList.toggle('on', window.scrollY > hero.offsetHeight); },{passive:true});
+</script>
+</body>
+</html>

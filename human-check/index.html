@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Human Check — Leila Fittipaldi</title>
+<meta name="description" content="En 3 minutos descubre tu Índice Algoritmo Humano: cómo están tus tres inteligencias —cognitiva, emocional y artificial— y qué entrenar primero.">
+<meta property="og:title" content="Human Check · Algoritmo Humano — Leila Fittipaldi">
+<meta property="og:description" content="Todos tenemos un algoritmo humano. ¿El tuyo está programado para el éxito? Descúbrelo en 3 minutos.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cabin:wght@400;500;600;700&family=League+Spartan:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --turq:#2AFAD2; --turq-soft:#7ffbe6; --gold:#F4C871; --gold-deep:#E0A94A;
+    --ink:#05100E; --ink-2:#0b1a17; --panel:#0f201c; --line:#1d3a34;
+    --text:#eafff8; --muted:#9fc3ba; --danger:#ff6b6b;
+    --cog:#2AFAD2; --emo:#F4C871; --art:#8ab4ff;
+    --radius:18px; --maxw:640px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--ink);color:var(--text);font-family:"Cabin",system-ui,sans-serif;font-size:17px;line-height:1.5}
+  body{overflow-x:hidden}
+  .bg{position:fixed;inset:0;z-index:-2;background:
+      radial-gradient(900px 520px at 50% -8%, rgba(42,250,210,.15), transparent 60%),
+      radial-gradient(760px 520px at 100% 112%, rgba(244,200,113,.11), transparent 55%),
+      var(--ink);}
+  .bg-grid{position:fixed;inset:0;z-index:-1;opacity:.045;pointer-events:none;
+    background-image:linear-gradient(var(--turq) 1px,transparent 1px),linear-gradient(90deg,var(--turq) 1px,transparent 1px);
+    background-size:44px 44px;mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:22px 18px 64px;min-height:100svh;display:flex;flex-direction:column}
+  h1,h2,h3{font-family:"League Spartan",sans-serif;line-height:1.02;letter-spacing:-.01em}
+  .kbig{font-family:"Bebas Neue",sans-serif;letter-spacing:.02em}
+  .turq{color:var(--turq)} .gold{color:var(--gold)} .muted{color:var(--muted)}
+  .center{text-align:center}
+  .screen{display:none;animation:fade .4s ease both}
+  .screen.on{display:flex;flex-direction:column;flex:1}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .pill{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+    color:var(--ink);background:linear-gradient(90deg,var(--turq),var(--turq-soft));
+    padding:7px 14px;border-radius:999px;letter-spacing:.03em;text-transform:uppercase}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    font-family:"League Spartan",sans-serif;font-weight:800;font-size:19px;letter-spacing:.01em;
+    color:var(--ink);background:linear-gradient(90deg,var(--turq),#3dffd9);
+    border:0;border-radius:14px;padding:18px 20px;cursor:pointer;text-decoration:none;text-align:center;
+    box-shadow:0 10px 30px rgba(42,250,210,.26);transition:transform .12s, box-shadow .12s;white-space:normal;line-height:1.1}
+  .btn:active{transform:translateY(1px) scale(.995)}
+  .btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line);box-shadow:none;font-size:16px;font-weight:700}
+  .btn.gold{background:linear-gradient(90deg,var(--gold),#ffd98a);box-shadow:0 10px 30px rgba(244,200,113,.22)}
+  .btn[disabled]{opacity:.4;filter:grayscale(.4);cursor:not-allowed;box-shadow:none}
+  .card{background:linear-gradient(180deg,var(--panel),rgba(10,20,18,.55));border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  small.legal{display:block;color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:12px}
+
+  /* emblem */
+  .emblem{width:62px;height:62px;margin:0 auto}
+  .emblem.lg{width:96px;height:96px}
+  .emblem .pulse{transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+  /* hero */
+  .hero-title{font-size:clamp(33px,9.4vw,50px);font-weight:900;margin:16px 0 10px}
+  .hero-sub{font-size:17px;color:var(--muted);margin-bottom:20px}
+  .authority{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:2px 0 20px}
+  .authority b{color:var(--turq);font-family:"Bebas Neue";font-size:19px;letter-spacing:.02em}
+  .mockbars{display:flex;flex-direction:column;gap:12px}
+  .mrow{display:flex;align-items:center;gap:12px}
+  .mlab{width:92px;font-family:"League Spartan";font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.03em;text-align:right;color:var(--muted)}
+  .mtrack{flex:1;height:14px;background:#0a1714;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .mfill{height:100%;border-radius:999px}
+  .mval{width:40px;font-family:"Bebas Neue";font-size:20px}
+  .checks{display:grid;gap:10px;margin:18px 0 22px;text-align:left}
+  .checks li{list-style:none;display:flex;gap:10px;align-items:flex-start;font-size:15.5px}
+  .checks li b{color:var(--turq)}
+  .meta{display:flex;gap:16px;justify-content:center;color:var(--muted);font-size:13px;margin-top:14px;flex-wrap:wrap}
+
+  /* dimension intro card */
+  .dimintro{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:6px}
+  .dimintro .dicon{font-size:56px;line-height:1}
+  .dimintro .dstep{font-family:"League Spartan";font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--muted)}
+  .dimintro h2{font-size:clamp(32px,9vw,44px);font-weight:900}
+  .dimintro p{color:var(--muted);font-size:17px;max-width:30ch;margin:4px auto 0}
+
+  /* quiz */
+  .qtop{position:sticky;top:0;background:linear-gradient(180deg,var(--ink) 72%,transparent);padding:6px 0 14px;z-index:5}
+  .segs{display:flex;gap:6px}
+  .seg{flex:1;height:7px;background:#0a1714;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .seg>i{display:block;height:100%;width:0;transition:width .35s}
+  .qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:9px;font-weight:600}
+  .dimtag{font-family:"League Spartan";font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+  .qtext{font-family:"League Spartan";font-weight:800;font-size:clamp(24px,6.6vw,32px);line-height:1.1;margin:28px 2px 22px}
+  .scale{display:flex;flex-direction:column;gap:10px}
+  .opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+    background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:16px;color:var(--text);
+    font-size:16.5px;font-weight:600;transition:border-color .12s, background .12s, transform .1s}
+  .opt:active{transform:scale(.995)}
+  .opt .dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;position:relative;transition:border-color .12s}
+  .opt.sel{border-color:var(--turq);background:rgba(42,250,210,.08)}
+  .opt.sel .dot{border-color:var(--turq)}
+  .opt.sel .dot::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--turq)}
+  .opt .num{margin-left:auto;font-family:"Bebas Neue";font-size:22px;color:var(--muted)}
+  .opt.sel .num{color:var(--turq)}
+  .qnav{display:flex;gap:12px;margin-top:22px}
+  .qnav .btn{flex:1}
+
+  /* form */
+  .field{margin-bottom:14px;text-align:left}
+  .field label{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+  .field label .req{color:var(--turq)}
+  .field input,.field select{width:100%;background:#0a1714;border:1.5px solid var(--line);border-radius:12px;padding:14px;color:var(--text);font-family:inherit;font-size:16px}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--turq)}
+  .field .hint{color:var(--muted);font-size:12.5px;margin-top:4px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .consent{display:flex;gap:12px;align-items:flex-start;margin:6px 0 4px}
+  .consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--turq)}
+  .consent label{font-size:13.5px;color:var(--muted);line-height:1.4}
+  .err{color:var(--danger);font-size:13px;margin-top:8px;min-height:1em;text-align:center}
+
+  /* reveal */
+  #reveal{align-items:center;justify-content:center;text-align:center;gap:20px}
+  #revealtext{font-family:"League Spartan";font-weight:800;font-size:22px;min-height:1.4em}
+  .dots{display:flex;gap:8px;justify-content:center}
+  .dots i{width:9px;height:9px;border-radius:50%;background:var(--turq);opacity:.3;animation:bl 1.1s infinite}
+  .dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+  @keyframes bl{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+
+  /* result */
+  .idx{display:flex;align-items:center;gap:18px}
+  .ring{position:relative;width:118px;height:118px;flex:none}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .rtxt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring .rnum{font-family:"Bebas Neue";font-size:46px;line-height:.8}
+  .ring .rof{font-size:10px;color:var(--muted);letter-spacing:.1em;margin-top:3px}
+  .idx .ilab{font-family:"League Spartan";font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:13px;color:var(--turq)}
+  .idx h2{font-size:22px;font-weight:900;margin:3px 0 4px}
+  .idx p{font-size:14px;color:var(--muted);line-height:1.4}
+  .arche{margin-top:16px;text-align:center}
+  .arche .atag{font-family:"League Spartan";font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:12px;color:var(--muted)}
+  .arche .aname{font-family:"League Spartan";font-weight:900;font-size:clamp(26px,7.4vw,34px);margin:4px 0 8px;
+    background:linear-gradient(90deg,var(--turq),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .arche .aline{font-size:16px;color:var(--text)}
+
+  .radar{display:block;margin:6px auto 2px;width:250px;max-width:84%;overflow:visible}
+  .radar .grid{fill:none;stroke:var(--line);stroke-width:1}
+  .radar .axis{stroke:var(--line);stroke-width:1}
+  .radar .poly{fill:rgba(42,250,210,.16);stroke:var(--turq);stroke-width:2;stroke-linejoin:round}
+  .radar .rdata{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;transition:opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .radar .rdata.go{opacity:1;transform:scale(1)}
+  .radar .vtx{fill:#05100e;stroke-width:2.5}
+  .radar text{font-family:"League Spartan";font-weight:800;font-size:11px;fill:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+
+  .dimrow{display:flex;flex-direction:column;gap:14px;margin-top:4px}
+  .dim{}
+  .dim .dl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .dim .dn{font-family:"League Spartan";font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:14.5px}
+  .dim .dv{font-family:"Bebas Neue";font-size:26px;line-height:1}
+  .strack{height:14px;background:#0a1714;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .sfill{height:100%;width:0;border-radius:999px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+  .dim .dband{font-size:14px;color:var(--muted);margin-top:7px;line-height:1.45}
+  .resbox h3{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px;font-family:"League Spartan";font-weight:800}
+  .resbox p{font-size:16.5px;margin-bottom:16px}
+  .tag-strength{color:var(--turq)} .tag-focus{color:var(--gold)}
+  .foot{margin-top:26px;color:var(--muted);font-size:12.5px;text-align:center}
+  .sectlabel{font-family:"League Spartan";font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:12px;color:var(--muted);margin:24px 0 10px;text-align:center}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="bg-grid"></div>
+<div class="wrap">
+
+  <!-- emblem template (reused) -->
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <g id="ah-emblem">
+      <circle cx="32" cy="32" r="30" fill="none" stroke="#1d3a34" stroke-width="1.5"/>
+      <!-- brain half (gold) -->
+      <path d="M32 12c-7 0-12 5-12 12 0 3 1 5 2 7-2 2-3 4-3 7 0 6 5 10 11 10V12z" fill="none" stroke="#F4C871" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- circuit half (turquoise) -->
+      <path d="M32 12c7 0 12 5 12 12 0 3-1 5-2 7 2 2 3 4 3 7 0 6-5 10-11 10V12z" fill="none" stroke="#2AFAD2" stroke-width="2.2" stroke-linejoin="round"/>
+      <line x1="44" y1="20" x2="52" y2="20" stroke="#2AFAD2" stroke-width="1.6"/><circle cx="54" cy="20" r="2" fill="#2AFAD2"/>
+      <line x1="45" y1="30" x2="51" y2="30" stroke="#2AFAD2" stroke-width="1.6"/><circle cx="53" cy="30" r="2" fill="#2AFAD2"/>
+      <line x1="44" y1="40" x2="50" y2="40" stroke="#2AFAD2" stroke-width="1.6"/><circle cx="52" cy="40" r="2" fill="#2AFAD2"/>
+      <!-- heart core -->
+      <path class="pulse" d="M32 36c-2.4-2.6-6-2-6 1.4 0 2.4 2.6 4.2 6 6.6 3.4-2.4 6-4.2 6-6.6 0-3.4-3.6-4-6-1.4z" fill="#2AFAD2"/>
+    </g>
+  </defs></svg>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="hero" class="screen on center">
+    <svg class="emblem" viewBox="0 0 64 64"><use href="#ah-emblem"/></svg>
+    <div style="margin-top:14px"><span class="pill">Todos tenemos un algoritmo humano</span></div>
+    <h1 class="hero-title">¿El tuyo está <span class="turq">programado para el éxito</span>?</h1>
+    <p class="hero-sub">En 3 minutos sabrás si tus <b>tres inteligencias</b> —cómo piensas, sientes y usas la IA— están programadas para crecer o corriendo en automático. Más tu <b>arquetipo</b> y qué reprogramar primero.</p>
+
+    <div class="authority">
+      <span><b>13</b> años formando</span><span><b>+1,000</b> personas</span><span><b>27</b> países</span>
+    </div>
+
+    <div class="card">
+      <div class="muted kbig" style="font-size:15px;letter-spacing:.06em;margin-bottom:14px;text-align:left">ASÍ SE VE TU RESULTADO</div>
+      <div class="mockbars">
+        <div class="mrow"><div class="mlab">Cognitiva</div><div class="mtrack"><div class="mfill" style="width:72%;background:linear-gradient(90deg,var(--cog),#9ffbe9)"></div></div><div class="mval" style="color:var(--cog)">72</div></div>
+        <div class="mrow"><div class="mlab">Emocional</div><div class="mtrack"><div class="mfill" style="width:48%;background:linear-gradient(90deg,var(--emo),#ffe0a6)"></div></div><div class="mval" style="color:var(--emo)">48</div></div>
+        <div class="mrow"><div class="mlab">Artificial</div><div class="mtrack"><div class="mfill" style="width:60%;background:linear-gradient(90deg,var(--art),#b9d1ff)"></div></div><div class="mval" style="color:var(--art)">60</div></div>
+      </div>
+    </div>
+
+    <ul class="checks">
+      <li><b>✦</b> <span>15 preguntas rápidas. Una respuesta honesta vale más que la perfecta.</span></li>
+      <li><b>✦</b> <span>Te entrega tu <b>índice</b>, tu <b>arquetipo</b>, tu <b>prioridad</b> y <b>una acción</b> para hoy.</span></li>
+      <li><b>✦</b> <span>No mide tu inteligencia "real": mide la programación que sí puedes cambiar.</span></li>
+    </ul>
+
+    <button class="btn" onclick="start()">Empezar mi Human Check →</button>
+    <div class="meta"><span>⏱ 3 minutos</span><span>🔒 Confidencial</span><span>🧠 3 inteligencias</span></div>
+  </section>
+
+  <!-- ===================== DIMENSION INTRO ===================== -->
+  <section id="dimintro" class="screen">
+    <div class="dimintro">
+      <div class="dicon" id="di-icon">🧠</div>
+      <div class="dstep" id="di-step">Bloque 1 de 3</div>
+      <h2 id="di-name">Inteligencia Cognitiva</h2>
+      <p id="di-desc">Cómo piensas, decides y conviertes lo que sabes en acción.</p>
+      <div style="max-width:340px;margin:26px auto 0;width:100%"><button class="btn" id="di-btn" onclick="beginBlock()">Responder →</button></div>
+    </div>
+  </section>
+
+  <!-- ===================== QUIZ ===================== -->
+  <section id="quiz" class="screen">
+    <div class="qtop">
+      <div class="segs">
+        <div class="seg"><i id="seg-cog" style="background:linear-gradient(90deg,var(--cog),#9ffbe9)"></i></div>
+        <div class="seg"><i id="seg-emo" style="background:linear-gradient(90deg,var(--emo),#ffe0a6)"></i></div>
+        <div class="seg"><i id="seg-art" style="background:linear-gradient(90deg,var(--art),#b9d1ff)"></i></div>
+      </div>
+      <div class="qmeta"><span id="qcount">Pregunta 1 de 15</span><span class="dimtag" id="qdim">Cognitiva</span></div>
+    </div>
+    <div class="qtext" id="qtext">—</div>
+    <div class="scale" id="scale"></div>
+    <div class="qnav">
+      <button class="btn ghost" id="backbtn" onclick="prevQ()">← Atrás</button>
+      <button class="btn" id="nextbtn" onclick="nextQ()" disabled>Siguiente →</button>
+    </div>
+  </section>
+
+  <!-- ===================== GATE ===================== -->
+  <section id="gate" class="screen">
+    <div class="center" style="margin-bottom:18px">
+      <span class="pill">Último paso</span>
+      <h2 style="font-size:29px;font-weight:900;margin:14px 0 6px">Tu Índice Algoritmo Humano está listo</h2>
+      <p class="muted">Dime a dónde enviarlo y un poco de tu contexto. Con esto preparo una lectura hecha para ti.</p>
+    </div>
+    <form id="form" onsubmit="return submitForm(event)">
+      <div class="two">
+        <div class="field"><label>Nombre <span class="req">*</span></label><input name="Nombre" required autocomplete="given-name"></div>
+        <div class="field"><label>Apellido <span class="req">*</span></label><input name="Apellido" required autocomplete="family-name"></div>
+      </div>
+      <div class="field"><label>WhatsApp <span class="req">*</span></label><input name="WhatsApp" required inputmode="tel" placeholder="+52 ..." autocomplete="tel"><div class="hint">Con lada de país. Aquí te mando tu lectura.</div></div>
+      <div class="field"><label>Email <span class="req">*</span></label><input name="Email" type="email" required autocomplete="email"></div>
+      <div class="field"><label>¿A qué te dedicas? <span class="req">*</span></label><input name="Actividad" required placeholder="Ej. dueño de una inmobiliaria"></div>
+      <div class="field"><label>Tu objetivo económico a 90 días</label><input name="ObjetivoEconomico" placeholder="Ej. pasar de 10k a 20k USD/mes"></div>
+      <div class="field"><label>Tu objetivo personal / de vida</label><input name="ObjetivoPersonal" placeholder="Ej. recuperar los fines de semana con mi familia"></div>
+      <div class="field"><label>Si fuera el momento, ¿invertirías en ti? <span class="req">*</span></label>
+        <select name="Inversion" required>
+          <option value="">Elige una opción…</option>
+          <option>Sí, estoy listo para invertir en mi transformación</option>
+          <option>Sí, dependiendo de la propuesta</option>
+          <option>Todavía no, solo estoy explorando</option>
+        </select>
+      </div>
+      <div class="consent">
+        <input type="checkbox" id="cons" required>
+        <label for="cons">Acepto que Leila Fittipaldi me contacte por WhatsApp o email con mi resultado e información del acompañamiento. Mis datos se tratan de forma confidencial y puedo pedir que los borren cuando quiera.</label>
+      </div>
+      <div class="err" id="formerr"></div>
+      <button class="btn" type="submit" id="seebtn">Ver mi resultado →</button>
+      <small class="legal">Esto es una autoevaluación de hábitos, no una prueba clínica ni una medición de tu inteligencia real.</small>
+    </form>
+  </section>
+
+  <!-- ===================== REVEAL ===================== -->
+  <section id="reveal" class="screen">
+    <svg class="emblem lg" viewBox="0 0 64 64"><use href="#ah-emblem"/></svg>
+    <div id="revealtext">Leyendo tus patrones…</div>
+    <div class="dots"><i></i><i></i><i></i></div>
+  </section>
+
+  <!-- ===================== RESULT ===================== -->
+  <section id="result" class="screen">
+    <div class="center" style="margin-bottom:4px">
+      <svg class="emblem" viewBox="0 0 64 64"><use href="#ah-emblem"/></svg>
+      <h2 id="rhello" style="font-size:27px;font-weight:900;margin:12px 0 2px">Tu Algoritmo Humano, <span class="turq">tú</span></h2>
+      <p class="muted" style="font-size:14.5px">Esto es un mapa, no una etiqueta. Te dice por dónde empezar.</p>
+    </div>
+
+    <div class="card">
+      <div class="idx">
+        <div class="ring">
+          <svg width="118" height="118" viewBox="0 0 118 118">
+            <circle cx="59" cy="59" r="52" fill="none" stroke="#0a1714" stroke-width="12"/>
+            <circle id="ringfill" cx="59" cy="59" r="52" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" style="transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)"/>
+            <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2AFAD2"/><stop offset="1" stop-color="#F4C871"/></linearGradient></defs>
+          </svg>
+          <div class="rtxt"><div class="rnum" id="idxnum">0</div><div class="rof">/ 100</div></div>
+        </div>
+        <div>
+          <div class="ilab" id="idxband">—</div>
+          <h2 id="idxbandname">—</h2>
+          <p id="idxbandline">—</p>
+        </div>
+      </div>
+      <div class="arche">
+        <div class="atag">Tu arquetipo hoy</div>
+        <div class="aname" id="archename">—</div>
+        <div class="aline" id="archeline">—</div>
+      </div>
+    </div>
+
+    <div class="sectlabel">Tus tres inteligencias</div>
+    <svg class="radar" id="radar" viewBox="-26 -8 252 226" aria-hidden="true">
+      <polygon class="grid" points=""/><polygon class="grid" points=""/><polygon class="grid" points=""/>
+      <g id="radaraxes"></g>
+      <g class="rdata" id="rdata"><polygon class="poly" id="rpoly" points=""/><g id="rvtx"></g></g>
+      <g id="radarlabels"></g>
+    </svg>
+
+    <div class="card" style="margin-top:8px">
+      <div class="dimrow">
+        <div class="dim"><div class="dl"><span class="dn" style="color:var(--cog)">🧠 Cognitiva</span><span class="dv" id="vcog" style="color:var(--cog)">0</span></div><div class="strack"><div class="sfill" id="fcog" style="background:linear-gradient(90deg,var(--cog),#9ffbe9)"></div></div><div class="dband" id="bcog">—</div></div>
+        <div class="dim"><div class="dl"><span class="dn" style="color:var(--emo)">❤️ Emocional</span><span class="dv" id="vemo" style="color:var(--emo)">0</span></div><div class="strack"><div class="sfill" id="femo" style="background:linear-gradient(90deg,var(--emo),#ffe0a6)"></div></div><div class="dband" id="bemo">—</div></div>
+        <div class="dim"><div class="dl"><span class="dn" style="color:var(--art)">🤖 Artificial</span><span class="dv" id="vart" style="color:var(--art)">0</span></div><div class="strack"><div class="sfill" id="fart" style="background:linear-gradient(90deg,var(--art),#b9d1ff)"></div></div><div class="dband" id="bart">—</div></div>
+      </div>
+    </div>
+
+    <div class="resbox card" style="margin-top:16px">
+      <h3>Tu fortaleza</h3><p class="tag-strength" id="rstrength">—</p>
+      <h3>Lo que te invito a explorar</h3><p class="tag-focus" id="rfocus">—</p>
+      <h3>Una acción para empezar hoy</h3><p id="raction" style="margin-bottom:0">—</p>
+    </div>
+
+    <div style="margin-top:22px">
+      <p class="center" id="bridge" style="font-weight:700;margin-bottom:14px">¿Convertimos esto en un plan concreto?<br><span class="muted" style="font-weight:400;font-size:15px">Agenda una sesión estratégica gratis de 25-35 min conmigo.</span></p>
+      <a class="btn" id="ctabtn" href="#" target="_blank" rel="noopener">Solicitar mi sesión estratégica →</a>
+      <button class="btn ghost" style="margin-top:12px" onclick="copyResumen()" id="sharebtn">Copiar mi resultado</button>
+      <button class="btn ghost" style="margin-top:12px" onclick="restart()">Volver a empezar</button>
+    </div>
+    <div class="foot">El futuro también se entrena. · Leila Fittipaldi — Metacoach en inteligencia humana y artificial</div>
+  </section>
+
+</div>
+
+<script>
+/* ======================= CONFIG ======================= */
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbzsVtmcUpL1v3cD1nchTrOtnfU2HCtKMvz7vJaMPNxHJnnvjxzY_fv5TNfVUz0xgFKbIA/exec";
+const WHATSAPP = "";          // ej. "5212211229846" (solo dígitos con lada)
+const AGENDA_URL = "https://lac.laacademiadelcoach.com/sesion-con-leila";  // página de reserva de la sesión
+
+/* ======================= DATA ======================= */
+const SCALE = [["Nunca",1],["Pocas veces",2],["Algunas veces",3],["Frecuentemente",4],["Casi siempre",5]];
+const QUESTIONS = [
+  {d:"cog", t:"Tienes que tomar una decisión importante para tu negocio y te falta información. ¿Qué sueles hacer?", opts:[
+    ["Le doy mil vueltas y termino posponiéndola.",1],
+    ["Decido con lo que tengo y corrijo sobre la marcha.",5],
+    ["La pauso hasta sentirme más seguro.",2],
+    ["Pido una opinión rápida y decido.",3]]},
+  {d:"cog", t:"Acabas de aprender algo nuevo —un curso, un video, una idea. ¿Qué pasa después?", opts:[
+    ["Lo pruebo en mi negocio esta misma semana.",5],
+    ["Se queda en notas que casi nunca vuelvo a abrir.",1],
+    ["Lo aplico cuando encuentre el momento.",3],
+    ["Lo guardo para después y sigo buscando más.",2]]},
+  {d:"cog", t:"Una estrategia que te funcionaba dejó de dar resultados. ¿Cómo reaccionas?", opts:[
+    ["Ajusto pequeños detalles y espero.",3],
+    ["Me aferro a lo que conozco aunque no funcione.",1],
+    ["Cambio el enfoque rápido y pruebo otra cosa.",5],
+    ["Insisto un poco más, debería volver a funcionar.",2]]},
+  {d:"cog", t:"Es lunes y tienes mil cosas encima. ¿En qué pones tu energía?", opts:[
+    ["En lo poco que de verdad mueve el negocio.",5],
+    ["En avanzar un poco de todo.",3],
+    ["En apagar incendios todo el día.",1],
+    ["En lo urgente que va apareciendo.",2]]},
+  {d:"cog", t:"Todo se junta y la presión sube. ¿Qué pasa con tu cabeza?", opts:[
+    ["Me saturo y empiezo a dudar de todo.",2],
+    ["Pienso claro y priorizo, incluso en el caos.",5],
+    ["Me bloqueo o sobrepienso y no avanzo.",1],
+    ["Me cuesta, pero termino ordenándome.",3]]},
+  {d:"emo", t:"Alguien te pide algo que no quieres o no puedes hacer. ¿Qué haces?", opts:[
+    ["Digo que sí aunque me cueste caro.",1],
+    ["Digo que no con tranquilidad, sin culpa.",5],
+    ["Acepto a medias para no quedar mal.",2],
+    ["Digo que no, pero me quedo pensándolo.",3]]},
+  {d:"emo", t:"Es tu día libre y entra un mensaje del trabajo. ¿Qué haces?", opts:[
+    ["Lo veo mañana; hoy es mi espacio.",5],
+    ["Lo reviso y termino metido un buen rato.",2],
+    ["Le echo un ojo rápido y lo suelto.",3],
+    ["La verdad, nunca desconecto del todo.",1]]},
+  {d:"emo", t:"Hay una tarea importante que alguien de tu equipo podría hacer. ¿Qué haces?", opts:[
+    ["La hago yo, sale más rápido.",2],
+    ["La delego y confío en que la resuelven.",5],
+    ["No suelto nada importante, mejor yo.",1],
+    ["La delego, pero reviso cada paso.",3]]},
+  {d:"emo", t:"Algo te incomoda de un cliente, socio o alguien del equipo. ¿Qué haces?", opts:[
+    ["Lanzo indirectas a ver si captan.",2],
+    ["Me lo aguanto para evitar el conflicto.",1],
+    ["Lo hablo de frente, aunque sea incómodo.",5],
+    ["Lo hablo, pero tras darle muchas vueltas.",3]]},
+  {d:"emo", t:"Cumpliste una meta que te costó lograr. ¿Qué sientes?", opts:[
+    ["Lo disfruto y lo celebro antes de seguir.",5],
+    ["Siento que nunca es suficiente.",1],
+    ["Me alegro un momento y ya pienso en lo que sigue.",3],
+    ["Casi ni lo noto, ya voy por lo siguiente.",2]]},
+  {d:"art", t:"Sale una herramienta de IA nueva que todos están usando. ¿Qué haces?", opts:[
+    ["Me agobia; siento que no alcanzo a todo.",1],
+    ["La pruebo con calma a ver si me sirve.",5],
+    ["Me da pereza, ya tengo demasiado encima.",2],
+    ["La anoto y la reviso cuando pueda.",3]]},
+  {d:"art", t:"Tienes una tarea repetitiva cada semana —reportes, mensajes, agendar. ¿Cómo la manejas?", opts:[
+    ["La hago yo cada vez, como siempre.",1],
+    ["La automaticé o uso IA para resolverla.",5],
+    ["La hago a mano, pero quiero cambiarlo.",2],
+    ["Uso alguna herramienta a medias.",3]]},
+  {d:"art", t:"Le pides algo a una IA y te da una respuesta. ¿Qué haces con ella?", opts:[
+    ["La reviso, la ajusto y decido si me sirve.",5],
+    ["No sé bien si está bien, pero igual la uso.",1],
+    ["La uso, revisando solo lo importante.",3],
+    ["La copio tal cual, para eso la pedí.",2]]},
+  {d:"art", t:"¿Qué tanto te está devolviendo tiempo la tecnología hoy?", opts:[
+    ["Algo me ayuda, podría sacarle más.",3],
+    ["Me libera horas reales cada semana.",5],
+    ["Siento que me satura más que ayudarme.",1],
+    ["Más o menos; a veces hasta me quita tiempo.",2]]},
+  {d:"art", t:"Piensa en la IA y tu negocio dentro de un año. ¿Cómo te ves?", opts:[
+    ["Igual que hoy, sin grandes cambios.",2],
+    ["Usándola a mi favor, con ventaja clara.",5],
+    ["Preocupado por quedarme atrás.",1],
+    ["Avanzando, aunque todavía me falta.",3]]}
+];
+const BLOCKS = [
+  {d:"cog", icon:"🧠", name:"Inteligencia Cognitiva", desc:"¿Tu forma de pensar y decidir te impulsa al éxito… o te frena? Responde cómo actúas de verdad, no cómo te gustaría.", step:"Bloque 1 de 3"},
+  {d:"emo", icon:"❤️", name:"Inteligencia Emocional", desc:"¿Tus emociones te sostienen bajo presión… o te sabotean? Responde cómo actúas de verdad, no cómo te gustaría.", step:"Bloque 2 de 3"},
+  {d:"art", icon:"🤖", name:"Inteligencia Artificial", desc:"¿La tecnología te da ventaja… o te está dejando atrás? Responde cómo actúas de verdad, no cómo te gustaría.", step:"Bloque 3 de 3"}
+];
+const DIM = {
+  cog:{name:"Cognitiva",
+    strength:"Tu mente es tu motor: decides, filtras lo importante y conviertes lo que aprendes en acción, incluso sin certezas.",
+    focus:"Fortalece tu claridad para decidir y pasar del saber al hacer, sin que el exceso de información te frene.",
+    action:"Hoy, elige UNA decisión que llevas posponiendo y dale el primer paso en los próximos 15 minutos.",
+    band:{low:"Hoy decides con el freno de mano puesto: te falta claridad para pasar del saber al hacer.",
+          mid:"Piensas bien, pero el exceso de información a veces te frena antes de actuar.",
+          high:"Tu mente decide, filtra y ejecuta. Es tu palanca más fuerte."}},
+  emo:{name:"Emocional",
+    strength:"Tu inteligencia emocional te sostiene: manejas la incertidumbre, delegas y disfrutas lo que logras.",
+    focus:"Trabaja tu capacidad de soltar el control, poner límites y descansar sin culpa.",
+    action:"Hoy, bloquea 1 hora para ti sin pantallas ni pendientes. Nota qué pensamiento aparece y anótalo.",
+    band:{low:"Cargas el negocio en el cuerpo: te cuesta soltar, delegar y descansar sin culpa.",
+          mid:"Sostienes la presión, aunque el control y la autoexigencia todavía te pesan.",
+          high:"Manejas la incertidumbre, delegas y disfrutas lo logrado. Tu base está firme."}},
+  art:{name:"Artificial",
+    strength:"Tienes criterio tecnológico: usas la IA con intención, verificas y recuperas tiempo con ella.",
+    focus:"Convierte la tecnología en una capacidad real: un problema, una herramienta, con criterio, sin saturarte.",
+    action:"Hoy, elige UN problema repetitivo de tu semana y resuélvelo con una sola herramienta de IA. Revisa la calidad.",
+    band:{low:"La tecnología te pasa por encima: la ves como ruido, no como palanca.",
+          mid:"Usas algo de IA, pero sin un criterio que te devuelva tiempo de verdad.",
+          high:"Usas la IA con criterio y recuperas tiempo con ella. Vas adelante."}}
+};
+const IDX_BANDS = [
+  {max:40, lab:"En automático", name:"Tu algoritmo corre con código viejo", line:"Hoy tu programación te exige más esfuerzo del que debería y te frena sin que lo notes. La buena noticia: es lo más reprogramable, y donde más rápido se ven los saltos."},
+  {max:70, lab:"A medio reprogramar", name:"Tienes base, pero aún no estás programado para el salto", line:"Cimientos sólidos y focos claros: reprogramar un par de patrones te cambia el nivel."},
+  {max:100, lab:"Programado para el éxito", name:"Tu algoritmo ya trabaja a tu favor", line:"Tus tres inteligencias corren juntas. Ahora el juego es afinar y sostenerlo, sobre todo bajo presión."}
+];
+const ARCHE = {
+  "cog-emo":{name:"El Estratega Saturado", line:"Gran cabeza, poca pausa. Tu mente es brillante, pero la llevas sin freno y el cuerpo te pasa la factura."},
+  "cog-art":{name:"El Brillante Analógico", line:"Decides como pocos, pero dejas la tecnología fuera. Haces a mano lo que la IA podría multiplicarte."},
+  "emo-cog":{name:"El Sabio que Duda", line:"Tienes un enorme autoconocimiento, pero te cuesta decidir y ejecutar sin vueltas. Sientes claro; actúas lento."},
+  "emo-art":{name:"El Humanista Desconectado", line:"Puro corazón y relación, pero sin palanca tecnológica. Tu sensibilidad es tu fuerza; la IA, tu oportunidad pendiente."},
+  "art-emo":{name:"El Tecno-Eficiente Agotado", line:"Dominas las herramientas, pero no los límites. Automatizas todo menos tu descanso."},
+  "art-cog":{name:"El Operador en Automático", line:"Mucha herramienta, poco criterio. Ejecutas rápido, pero sin brújula el motor gira en vacío."}
+};
+const ARCHE_BAL = {
+  high:{name:"El Algoritmo Integrado", line:"Tus tres inteligencias caminan juntas. Eres de los pocos que ya evolucionó: el reto es sostenerlo bajo presión."},
+  low:{name:"El Algoritmo en Reinicio", line:"Las tres piden entrenamiento a la vez. No es un problema: es el punto de partida con más potencial de salto."},
+  mid:{name:"El Algoritmo en Construcción", line:"Sin una inteligencia que te arrastre ni una que te frene de golpe: tienes material parejo para subir el conjunto."}
+};
+
+/* ======================= STATE ======================= */
+let i=0, block=0;
+const answers=new Array(QUESTIONS.length).fill(null);
+let payload=null, lastSummary="";
+
+/* ======================= HELPERS ======================= */
+const $=s=>document.querySelector(s);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');window.scrollTo({top:0,behavior:'instant'});}
+function bandOf(v){return v<=40?'low':v<=70?'mid':'high';}
+
+function start(){ block=0; showDimIntro(); }
+function showDimIntro(){
+  const b=BLOCKS[block];
+  $('#di-icon').textContent=b.icon; $('#di-step').textContent=b.step;
+  $('#di-name').textContent=b.name; $('#di-desc').textContent=b.desc;
+  show('dimintro');
+}
+function beginBlock(){ i=block*5; renderQ(); show('quiz'); }
+
+function segFill(){
+  const perBlock=[0,0,0];
+  QUESTIONS.forEach((q,idx)=>{ if(answers[idx]!==null){ const bi=q.d==='cog'?0:q.d==='emo'?1:2; perBlock[bi]++; }});
+  $('#seg-cog').style.width=(perBlock[0]/5*100)+'%';
+  $('#seg-emo').style.width=(perBlock[1]/5*100)+'%';
+  $('#seg-art').style.width=(perBlock[2]/5*100)+'%';
+}
+function renderQ(){
+  const q=QUESTIONS[i];
+  $('#qcount').textContent=`Pregunta ${i+1} de ${QUESTIONS.length}`;
+  $('#qdim').textContent=DIM[q.d].name;
+  $('#qdim').style.color=q.d==='cog'?'var(--cog)':q.d==='emo'?'var(--emo)':'var(--art)';
+  $('#qtext').textContent=q.t;
+  const scale=$('#scale'); scale.innerHTML='';
+  q.opts.forEach(([label,val])=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='opt'+(answers[i]===val?' sel':'');
+    b.innerHTML=`<span class="dot"></span><span>${label}</span>`;
+    b.onclick=()=>{answers[i]=val; segFill(); renderQ(); };
+    scale.appendChild(b);
+  });
+  segFill();
+  $('#backbtn').style.visibility=i===0?'hidden':'visible';
+  $('#nextbtn').disabled=answers[i]===null;
+  const lastOfBlock=(i+1)%5===0;
+  $('#nextbtn').textContent = i===QUESTIONS.length-1 ? 'Ver mi resultado →' : (lastOfBlock?'Continuar →':'Siguiente →');
+}
+function nextQ(){
+  if(answers[i]===null) return;
+  if(i===QUESTIONS.length-1){ show('gate'); return; }
+  if((i+1)%5===0){ block++; showDimIntro(); return; }
+  i++; renderQ();
+}
+function prevQ(){ if(i>block*5){ i--; renderQ(); } else if(block>0){ showDimIntro(); } }
+
+/* scoring: (sum of 5 − 5) × 5 → 0..100 */
+function scoreDim(dim){let s=0;QUESTIONS.forEach((q,idx)=>{if(q.d===dim){const a=answers[idx]||0; s += (q.r && a) ? (6-a) : a;}});return Math.max(0,Math.min(100,(s-5)*5));}
+
+function computeArche(sc){
+  const order=['cog','emo','art'];
+  const vals=order.map(d=>sc[d]);
+  const maxV=Math.max(...vals), minV=Math.min(...vals), spread=maxV-minV;
+  const high=order.find(d=>sc[d]===maxV), low=order.find(d=>sc[d]===minV);
+  let arche;
+  if(spread<=15){ arche = minV>=70?ARCHE_BAL.high : maxV<=40?ARCHE_BAL.low : ARCHE_BAL.mid; }
+  else { arche = ARCHE[high+'-'+low] || ARCHE_BAL.mid; }
+  return {arche, high, low};
+}
+function idxBand(v){ for(const b of IDX_BANDS){ if(v<=b.max) return b; } return IDX_BANDS[IDX_BANDS.length-1]; }
+
+function submitForm(ev){
+  ev.preventDefault();
+  const err=$('#formerr'); err.textContent='';
+  const f=ev.target;
+  if(!f.Nombre.value.trim()||!f.WhatsApp.value.trim()||!f.Email.value.trim()||!f.Actividad.value.trim()||!f.Inversion.value){
+    err.textContent='Completa los campos marcados con *.'; return false;
+  }
+  const sc={cog:scoreDim('cog'),emo:scoreDim('emo'),art:scoreDim('art')};
+  const indice=Math.round((sc.cog+sc.emo+sc.art)/3);
+  const {arche,high,low}=computeArche(sc);
+  const band=idxBand(indice);
+
+  payload={
+    Fecha:new Date().toISOString(),
+    Nombre:f.Nombre.value.trim(), Apellido:f.Apellido.value.trim(),
+    WhatsApp:f.WhatsApp.value.trim(), Email:f.Email.value.trim(),
+    Actividad:f.Actividad.value.trim(),
+    "Objetivo económico":f.ObjetivoEconomico.value.trim(),
+    "Objetivo personal":f.ObjetivoPersonal.value.trim(),
+    Inversion:f.Inversion.value,
+    "Índice Algoritmo Humano":indice, "Banda":band.lab, "Arquetipo":arche.name,
+    Cognitiva:sc.cog, Emocional:sc.emo, Artificial:sc.art,
+    "Dimensión prioritaria":DIM[low].name, "Dimensión fortaleza":DIM[high].name,
+    Consentimiento:"Sí", Origen:"Human Check"
+  };
+  sendToSheet(payload);
+  prepResult(sc,indice,band,arche,high,low,f.Nombre.value.trim(),f.ObjetivoEconomico.value.trim());
+  runReveal();
+  return false;
+}
+
+function sendToSheet(data){
+  if(!ENDPOINT||ENDPOINT.indexOf('PLACEHOLDER')>-1){console.log('[Human Check] modo prueba, no se envía:',data);return;}
+  fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).catch(e=>console.warn('envío falló',e));
+}
+
+/* ---- reveal beat ---- */
+function runReveal(){
+  show('reveal');
+  const msgs=["Leyendo tus patrones…","Cruzando tus tres inteligencias…","Construyendo tu mapa…"];
+  let k=0; $('#revealtext').textContent=msgs[0];
+  const t=setInterval(()=>{k++; if(k<msgs.length)$('#revealtext').textContent=msgs[k];},700);
+  setTimeout(()=>{clearInterval(t); show('result'); animateResult();},2250);
+}
+
+/* ---- radar geometry ---- */
+const RC={cx:100,cy:100,R:78};
+function vertex(dim,f){ // f 0..1
+  if(dim==='cog') return [RC.cx, RC.cy - RC.R*f];
+  if(dim==='emo') return [RC.cx - 0.866*RC.R*f, RC.cy + 0.5*RC.R*f];
+  return [RC.cx + 0.866*RC.R*f, RC.cy + 0.5*RC.R*f]; // art
+}
+function buildRadarStatic(){
+  // grid rings
+  const rings=document.querySelectorAll('#radar .grid');
+  [0.33,0.66,1].forEach((f,gi)=>{
+    const pts=['cog','emo','art'].map(d=>vertex(d,f).join(',')).join(' ');
+    rings[gi].setAttribute('points',pts);
+  });
+  // axes + labels
+  const ax=$('#radaraxes'); ax.innerHTML='';
+  const lb=$('#radarlabels'); lb.innerHTML='';
+  const labels={cog:['Cognitiva','middle',-10],emo:['Emocional','end',12],art:['Artificial','start',12]};
+  ['cog','emo','art'].forEach(d=>{
+    const [x,y]=vertex(d,1);
+    const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('class','axis');line.setAttribute('x1',RC.cx);line.setAttribute('y1',RC.cy);line.setAttribute('x2',x);line.setAttribute('y2',y);
+    ax.appendChild(line);
+    const [txt,anchor,dy]=labels[d];
+    const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+    const lx = d==='cog'?x : d==='emo'? x-2 : x+2;
+    t.setAttribute('x',lx);t.setAttribute('y',y+dy);t.setAttribute('text-anchor',anchor);
+    t.setAttribute('fill', d==='cog'?'var(--cog)':d==='emo'?'var(--emo)':'var(--art)');
+    t.textContent=txt; lb.appendChild(t);
+  });
+}
+function drawRadarData(sc){
+  const pts=['cog','emo','art'].map(d=>vertex(d,sc[d]/100).join(',')).join(' ');
+  $('#rpoly').setAttribute('points',pts);
+  const vg=$('#rvtx'); vg.innerHTML='';
+  ['cog','emo','art'].forEach(d=>{
+    const [x,y]=vertex(d,sc[d]/100);
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('class','vtx');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',4);
+    c.setAttribute('stroke', d==='cog'?'#2AFAD2':d==='emo'?'#F4C871':'#8ab4ff');
+    vg.appendChild(c);
+  });
+}
+
+let _res=null;
+function prepResult(sc,indice,band,arche,high,low,name,objEco){
+  _res={sc,indice,band,arche,high,low,name,objEco};
+  $('#rhello').innerHTML=`Tu Algoritmo Humano, <span class="turq">${escapeHtml(name)||'tú'}</span>`;
+  $('#idxband').textContent=band.lab;
+  $('#idxbandname').textContent=band.name;
+  $('#idxbandline').textContent=band.line;
+  $('#archename').textContent=arche.name;
+  $('#archeline').textContent=arche.line;
+  ['cog','emo','art'].forEach(d=>{
+    $('#v'+d).textContent=sc[d];
+    $('#b'+d).textContent=DIM[d].band[bandOf(sc[d])];
+  });
+  $('#rstrength').textContent=DIM[high].strength;
+  $('#rfocus').textContent=DIM[low].focus;
+  $('#raction').textContent=DIM[low].action;
+  // bridge references objetivo económico
+  if(objEco){ $('#bridge').innerHTML=`Tu meta: <span class="turq">${escapeHtml(objEco)}</span>.<br><span class="muted" style="font-weight:400;font-size:15px">Convirtamos tu prioridad (${DIM[low].name.toLowerCase()}) en un plan para llegar ahí. Agenda tu sesión estratégica gratis.</span>`; }
+  // CTA
+  const cta=$('#ctabtn');
+  const msg=`Hola Leila 👋 hice mi Human Check. Mi Índice Algoritmo Humano salió ${indice}/100 (${band.lab}), arquetipo "${arche.name}". Mi prioridad es la inteligencia ${DIM[low].name.toLowerCase()}. Quiero agendar la sesión estratégica.`;
+  if(WHATSAPP){ cta.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`; }
+  else if(AGENDA_URL){ cta.href=AGENDA_URL; }
+  else { cta.href='#'; cta.onclick=e=>{e.preventDefault();alert('Configura WHATSAPP o AGENDA_URL en el código para activar este botón.');}; }
+  lastSummary=`Mi Índice Algoritmo Humano: ${indice}/100 (${band.lab}).\nArquetipo: ${arche.name}.\nCognitiva ${sc.cog} · Emocional ${sc.emo} · Artificial ${sc.art}.\nPrioridad a entrenar: inteligencia ${DIM[low].name.toLowerCase()}.\n— Human Check de Leila Fittipaldi`;
+  buildRadarStatic(); drawRadarData(sc);
+}
+function animateResult(){
+  const {sc,indice}=_res;
+  // ring
+  const off=327-(327*indice/100);
+  requestAnimationFrame(()=>{ $('#ringfill').style.strokeDashoffset=off; });
+  // index number count-up
+  let n=0; const step=Math.max(1,Math.round(indice/28));
+  const ci=setInterval(()=>{ n+=step; if(n>=indice){n=indice;clearInterval(ci);} $('#idxnum').textContent=n; },28);
+  // bars
+  ['cog','emo','art'].forEach(d=>setTimeout(()=>{$('#f'+d).style.width=sc[d]+'%';},120));
+  // radar
+  setTimeout(()=>$('#rdata').classList.add('go'),180);
+}
+
+function copyResumen(){
+  navigator.clipboard?.writeText(lastSummary).then(()=>{
+    const b=$('#sharebtn'); const o=b.textContent; b.textContent='¡Copiado ✓'; setTimeout(()=>b.textContent=o,1600);
+  }).catch(()=>alert(lastSummary));
+}
+function restart(){ i=0;block=0;answers.fill(null); $('#form').reset(); $('#rdata').classList.remove('go'); $('#ringfill').style.strokeDashoffset=327; $('#idxnum').textContent='0'; ['cog','emo','art'].forEach(d=>$('#f'+d).style.width='0%'); show('hero'); }
+function escapeHtml(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</body>
+</html>
