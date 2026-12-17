@@ -525,8 +525,8 @@
 // A dónde va el botón principal. Déjalo apuntando al Human Check (entrada del embudo).
 const HUMAN_CHECK_URL = "https://leilafittipaldi.com/human-check/"; // Human Check en el mismo sitio (GitHub Pages)
 // Sesión estratégica: WhatsApp (solo dígitos con lada) O un link de agenda. Usa uno.
-const WHATSAPP = "";       // ej. "5212211229846"
-const AGENDA_URL = "https://lac.laacademiadelcoach.com/sesion-con-leila";  // página de reserva de la sesión
+const WHATSAPP = "522211229846";   // botón de sesión abre WhatsApp
+const AGENDA_URL = "https://lac.laacademiadelcoach.com/sesion-con-leila";  // (fallback; con WHATSAPP puesto, gana WhatsApp)
 
 const waMsg = "Hola Leila 👋 vengo de la página de Hackea tu Inteligencia y quiero agendar una sesión estratégica.";
 function hcHref(){ return (HUMAN_CHECK_URL && HUMAN_CHECK_URL.indexOf('TU-HUMAN-CHECK')<0) ? HUMAN_CHECK_URL : null; }
