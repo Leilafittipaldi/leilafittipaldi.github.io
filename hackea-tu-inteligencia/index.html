@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hackea tu Inteligencia — Leila Fittipaldi</title>
-<meta name="description" content="Ya escalaste tu negocio. ¿Cuándo vas a escalar tu inteligencia? Programa 1:1 de 90 días para dueños de negocio: entrena tus tres inteligencias (cognitiva, emocional y artificial) para que tu éxito no te cueste la vida.">
+<meta name="description" content="Ya escalaste tu negocio. ¿Cuándo vas a escalar tu inteligencia? Intervención privada 1:1 de 30 días para infoproductores y expertos digitales: entrena tus tres inteligencias (cognitiva, emocional y artificial) para que tu éxito no te cueste la vida.">
 <meta property="og:title" content="Ya escalaste tu negocio. ¿Cuándo vas a escalar tu inteligencia?">
-<meta property="og:description" content="Que tu éxito no te cueste la vida. Programa 1:1 de 90 días con Leila Fittipaldi para entrenar tu algoritmo humano.">
+<meta property="og:description" content="Que tu éxito no te cueste la vida. Intervención privada 1:1 de 30 días con Leila Fittipaldi para infoproductores que ya escalaron su negocio.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://leilafittipaldi.com/hackea-tu-inteligencia/">
 <meta property="og:image" content="https://leilafittipaldi.com/hackea-tu-inteligencia/img/og.jpg">
@@ -15,7 +15,7 @@
 <meta property="og:image:alt" content="¿Tu algoritmo humano está programado para el éxito? Hackea tu Inteligencia con Leila Fittipaldi.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ya escalaste tu negocio. ¿Cuándo vas a escalar tu inteligencia?">
-<meta name="twitter:description" content="Que tu éxito no te cueste la vida. Programa 1:1 de 90 días con Leila Fittipaldi para entrenar tu algoritmo humano.">
+<meta name="twitter:description" content="Que tu éxito no te cueste la vida. Intervención privada 1:1 de 30 días con Leila Fittipaldi para infoproductores que ya escalaron su negocio.">
 <meta name="twitter:image" content="https://leilafittipaldi.com/hackea-tu-inteligencia/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -196,7 +196,7 @@
     .hero-copy .cta-row{justify-content:center}
     .hero-photo{order:-1;max-width:300px;margin:0 auto 6px}
     .bandstats{gap:22px}
-    .band{min-height:380px}
+    .band{height:clamp(190px,56vw,300px)}
   }
 
   /* hero 2-col + portrait */
@@ -217,10 +217,11 @@
 
   /* full-bleed photo band */
   .fullbleed{width:100vw;margin-left:calc(50% - 50vw)}
-  .band{position:relative;padding:0;margin:40px 0;min-height:500px;display:flex;align-items:flex-end}
-  .band::before{content:"";position:absolute;inset:0;background:var(--bg) center 38%/cover no-repeat}
-  .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,16,14,.2) 0%,rgba(5,16,14,.4) 40%,rgba(5,16,14,.92) 100%)}
-  .band-inner{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:46px 22px;text-align:center}
+  .band{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:40px;height:clamp(240px,44vw,440px)}
+  .band::before{content:"";position:absolute;inset:0;background:var(--bg) center 30%/cover no-repeat}
+  .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,16,14,0) 55%,rgba(5,16,14,.95) 100%)}
+  .bandstrip{width:100vw;margin-left:calc(50% - 50vw);margin-bottom:40px;background:var(--panel);border-bottom:1px solid var(--line)}
+  .band-inner{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:36px 22px;text-align:center}
   .band-kicker{font-family:"League Spartan";font-weight:800;font-size:clamp(20px,4.2vw,30px);max-width:24ch;margin:0 auto 26px;line-height:1.1}
   .bandstats{display:flex;gap:30px;justify-content:center;flex-wrap:wrap}
   .bandstats div{text-align:center}
@@ -279,9 +280,9 @@
   <header class="hero">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="pill">Metacoaching privado · 90 días · 1:1</span>
+        <span class="pill">Private Experience · 30 días · 1:1</span>
         <h1>Ya escalaste tu negocio. <span class="turq">¿Cuándo vas a escalar tu inteligencia?</span></h1>
-        <p class="sub"><b>Hackea tu Inteligencia</b> — un programa 1:1 para dueños de negocio que ya lo lograron, pero cargan todo sobre sus hombros.</p>
+        <p class="sub"><b>Hackea tu Inteligencia</b> — una intervención privada 1:1 para infoproductores y expertos digitales que ya facturan, pero cargan todo sobre sus hombros.</p>
         <p class="promise">Que tu éxito <b>no te cueste la vida.</b><br><span class="muted" style="font-weight:600">Más resultados. Menos esfuerzo. Más vida.</span></p>
         <div class="cta-row">
           <a class="btn" data-cta="hc">Haz tu Human Check gratis →</a>
@@ -299,7 +300,8 @@
   </header>
 
   <!-- BANDA ESCENARIO (a sangre) -->
-  <section class="band fullbleed" style="--bg:url('img/escenario.jpg')">
+  <section class="band" style="--bg:url('img/escenario.jpg')" aria-label="Leila Fittipaldi en escenario frente a cientos de personas"></section>
+  <section class="bandstrip">
     <div class="band-inner">
       <p class="band-kicker">Del escenario, frente a cientos de personas… al <span class="turq">1:1 contigo</span>.</p>
       <div class="bandstats">
@@ -314,24 +316,24 @@
   <!-- IDENTIFICACIÓN -->
   <section>
     <p class="painquote">Emprendiste para ser libre. Ahora tienes un <span class="gold">jefe insoportable</span>: tú.</p>
-    <p class="sect-lead">El mundo va a mil y no tienes que aprenderlo todo, pero sí aprender a evolucionar. Esto es lo que probablemente estás viviendo.</p>
+    <p class="sect-lead">Ya aprendiste a vender, a lanzar, a construir audiencia y equipo. Pero nadie te enseñó a gestionar en quién te conviertes mientras construyes todo eso. Esto es lo que probablemente estás viviendo.</p>
     <div class="table2">
       <div class="th">Lo que vives hoy</div><div class="th r c2">Lo que quieres recuperar</div>
-      <div class="td">El mundo va a mil y esperas el momento perfecto</div><div class="td r c2">Decidir y actuar con criterio</div>
-      <div class="td">El negocio funciona, pero no puedes desconectarte</div><div class="td r c2">Libertad personal y confianza</div>
-      <div class="td">Acumulas experiencia e información</div><div class="td r c2">Sabiduría aplicada y resultados</div>
-      <div class="td">Sientes culpa al descansar y necesitas controlar todo</div><div class="td r c2">Autoliderazgo y límites</div>
-      <div class="td">Te agobias con cada novedad tecnológica</div><div class="td r c2">Usar la IA con criterio, sin saturarte</div>
-      <div class="td">Temes quedarte obsoleto o perder oportunidades</div><div class="td r c2">Adaptabilidad y autonomía</div>
+      <div class="td">Facturas más, pero sientes menos libertad</div><div class="td r c2">Crecer sin aumentar el sacrificio</div>
+      <div class="td">Tienes equipo, pero sigues siendo el cuello de botella</div><div class="td r c2">Delegar con confianza</div>
+      <div class="td">Cada lanzamiento es una montaña rusa emocional</div><div class="td r c2">Estabilidad sin depender de las ventas</div>
+      <div class="td">Sabes qué hacer, pero postergas decisiones clave</div><div class="td r c2">Decidir y ejecutar con criterio</div>
+      <div class="td">Sofisticaste tu negocio y descuidaste tu vida</div><div class="td r c2">Recuperar tiempo, foco y vida</div>
+      <div class="td">Vives comparándote y sientes que vas tarde</div><div class="td r c2">Claridad y paz con tu propio ritmo</div>
     </div>
-    <p class="painquote" style="margin-top:36px">La pregunta no es cuánto más trabajas. Es <span class="turq">quién tienes que ser</span> para facturar el doble: el <span class="gold">director</span> de tu negocio, no el que lo hace todo.</p>
+    <p class="painquote" style="margin-top:36px">La pregunta no es cuánto más <span class="gold">haces</span>. Es <span class="turq">quién eres capaz de ser</span> para sostener tu próximo nivel: el <span class="gold">director</span> de tu negocio, no el que lo hace todo.</p>
   </section>
 
   <!-- CONCEPTO / 3 INTELIGENCIAS -->
   <section>
     <div class="sect-eyebrow">El concepto</div>
     <h2 class="sect-title">Tu <span class="turq">Algoritmo Humano</span></h2>
-    <p class="sect-lead">En un mundo obsesionado con perfeccionar la inteligencia artificial, mi trabajo es potenciar la tuya. Entrenamos tres inteligencias, juntas y desde el día uno.</p>
+    <p class="sect-lead"><b>¿Quién entrena al que entrena a miles?</b> En un mundo obsesionado con perfeccionar la inteligencia artificial, mi trabajo es potenciar la tuya. Entrenamos tres inteligencias, juntas y desde el día uno.</p>
     <div class="concept-grid">
       <div class="concept-img">
         <div class="photoframe">
@@ -360,14 +362,16 @@
     <div class="sect-eyebrow">El programa</div>
     <h2 class="sect-title">Qué incluye <span class="turq">Hackea tu Inteligencia</span></h2>
     <div class="offer">
-      <span class="pill tag">Una oferta · dos resultados</span>
-      <p style="font-size:17px">90 días de metacoaching individual contigo y conmigo. Desde la primera sesión acordamos una <b>meta económica</b> y una <b>meta de vida</b>, con punto de partida y criterios para medir avance.</p>
+      <span class="pill tag">Private Experience · 30 días</span>
+      <p style="font-size:17px"><b>30 días de intervención privada</b> diseñada alrededor de tu realidad, tu negocio y tus objetivos. Una radiografía profunda de cómo piensas, sientes, decides y operas hoy —y un entrenamiento personalizado para destrabar lo que condiciona tu siguiente nivel.</p>
       <ul>
-        <li><span class="ck">✓</span><span><b>8 sesiones privadas</b> de 60 minutos, 1:1, en 90 días.</span></li>
-        <li><span class="ck">✓</span><span><b>Human Check</b> y mapa de tus patrones de pensamiento, emoción y comportamiento.</span></li>
-        <li><span class="ck">✓</span><span><b>Seguimiento semanal acotado</b> entre sesiones.</span></li>
-        <li><span class="ck">✓</span><span><b>Prácticas con IA</b> aplicadas a problemas reales de tu negocio.</span></li>
-        <li><span class="ck">✓</span><span><b>Contrato del doble resultado</b>: tu meta económica y tu meta de vida, medibles.</span></li>
+        <li><span class="ck">✓</span><span><b>4 encuentros privados conmigo</b> (días 1, 10, 20 y 30): ~5 horas de trabajo 1:1 de alto impacto.</span></li>
+        <li><span class="ck">✓</span><span><b>Human Check 360°</b>: diagnóstico de tus tres inteligencias y mapa de tus patrones de autosabotaje.</span></li>
+        <li><span class="ck">✓</span><span><b>Entrenamiento diario personalizado</b> de 15-20 min: una cápsula, un desafío real y una intervención.</span></li>
+        <li><span class="ck">✓</span><span><b>Metacoach de IA 24/7</b>: tu espejo entrenado con mi método para avanzar entre sesiones.</span></li>
+        <li><span class="ck">✓</span><span><b>Simulaciones con IA</b> de conversaciones y decisiones estratégicas de tu negocio.</span></li>
+        <li><span class="ck">✓</span><span><b>Canal privado conmigo</b>, de lunes a viernes, durante los 30 días.</span></li>
+        <li><span class="ck">✓</span><span><b>Indicadores medibles</b> del día 1 al 30: lo que cambió en tu manera de liderar, decidir y vivir.</span></li>
       </ul>
       <div class="dualres">
         <div class="d"><div class="e">📈</div><h4>Crecimiento económico</h4><p>Más resultados en tu negocio, con decisiones y ejecución más claras.</p></div>
@@ -379,23 +383,20 @@
   <!-- PROCESO / FASES -->
   <section>
     <div class="sect-eyebrow">El proceso</div>
-    <h2 class="sect-title">90 días en <span class="turq">tres fases</span></h2>
+    <h2 class="sect-title">30 días en <span class="turq">cuatro semanas</span></h2>
     <div class="phases">
-      <div class="phase"><div class="num">1</div><div><div class="days">Días 1-30 · 4 sesiones</div><h3>Destrabar</h3><p>Diagnóstico, mapa de patrones, decisiones pendientes y primeras acciones. Aquí sueltas lo que te tiene estancado.</p></div></div>
-      <div class="phase"><div class="num">2</div><div><div class="days">Días 31-60 · 2 sesiones</div><h3>Expandir</h3><p>Comunicación, liderazgo, ejecución y las herramientas tecnológicas que amplifican tus capacidades.</p></div></div>
-      <div class="phase"><div class="num">3</div><div><div class="days">Días 61-90 · 2 sesiones</div><h3>Sostener</h3><p>Probar tus nuevas conductas bajo presión, consolidar autonomía y dejarte un plan de continuidad.</p></div></div>
+      <div class="phase"><div class="num">1</div><div><div class="days">Semana 1 · Desprogramar</div><h3>Descubre tu algoritmo</h3><p>Diagnóstico, patrones de autosabotaje y el costo oculto de tu éxito. Observas lo que hasta ahora ejecutabas en automático.</p></div></div>
+      <div class="phase"><div class="num">2</div><div><div class="days">Semana 2 · Reprogramar</div><h3>Suelta la presión</h3><p>Deja de necesitar la presión para funcionar: desvincula tu valor de la facturación y transforma la autoexigencia.</p></div></div>
+      <div class="phase"><div class="num">3</div><div><div class="days">Semana 3 · Expandir</div><h3>Tu siguiente nivel</h3><p>Las decisiones que postergas, delegar con confianza y ejecutar lo de alto impacto. La transformación se vuelve negocio.</p></div></div>
+      <div class="phase"><div class="num">4</div><div><div class="days">Semana 4 · Multiplicar</div><h3>Sostén tu éxito</h3><p>Tu copiloto de IA, tu sistema de decisiones y tu agenda rediseñada desde tu vida ideal.</p></div></div>
     </div>
 
-    <h3 style="text-align:center;font-size:20px;margin:34px 0 16px">Las 8 sesiones</h3>
+    <h3 style="text-align:center;font-size:20px;margin:34px 0 16px">Tus 4 encuentros privados</h3>
     <div class="sessions">
-      <div class="sess"><span class="sn">1</span><span>Mapa de tu próximo nivel</span></div>
-      <div class="sess"><span class="sn">2</span><span>Tu algoritmo actual</span></div>
-      <div class="sess"><span class="sn">3</span><span>El precio del éxito</span></div>
-      <div class="sess"><span class="sn">4</span><span>Deja de negociar contigo</span></div>
-      <div class="sess"><span class="sn">5</span><span>Conversaciones que transforman</span></div>
-      <div class="sess"><span class="sn">6</span><span>Inteligencia aumentada</span></div>
-      <div class="sess"><span class="sn">7</span><span>Sostener el siguiente nivel</span></div>
-      <div class="sess"><span class="sn">8</span><span>Tu nuevo algoritmo humano</span></div>
+      <div class="sess"><span class="sn">1</span><span>Día 1 · 90 min — Diagnóstico profundo, patrones y resultados</span></div>
+      <div class="sess"><span class="sn">2</span><span>Día 10 · 60 min — Desbloqueo emocional, creencias e identidad</span></div>
+      <div class="sess"><span class="sn">3</span><span>Día 20 · 60 min — Liderazgo, decisiones, delegación y expansión</span></div>
+      <div class="sess"><span class="sn">4</span><span>Día 30 · 90 min — Integración, resultados y tus próximos 90 días</span></div>
     </div>
   </section>
 
@@ -404,12 +405,12 @@
     <div class="sect-eyebrow">Te llevas</div>
     <h2 class="sect-title">Lo que queda <span class="turq">en tus manos</span></h2>
     <div class="delivs">
-      <div class="deliv"><span class="de">🧭</span><div><b>Diagnóstico y mapa de patrones</b><small>Tu punto de partida, claro y medible.</small></div></div>
-      <div class="deliv"><span class="de">📜</span><div><b>Contrato del doble resultado</b><small>Tu meta económica y tu meta de vida.</small></div></div>
-      <div class="deliv"><span class="de">📔</span><div><b>Bitácora de proceso</b><small>Tu avance sesión a sesión.</small></div></div>
-      <div class="deliv"><span class="de">🤖</span><div><b>Copiloto de IA personalizado</b><small>Con instrucciones hechas para ti.</small></div></div>
-      <div class="deliv"><span class="de">📊</span><div><b>Tablero de progreso</b><small>Días 1, 30, 60 y 90.</small></div></div>
-      <div class="deliv"><span class="de">📘</span><div><b>Manual de operación personal</b><small>Para sostener tu nuevo algoritmo.</small></div></div>
+      <div class="deliv"><span class="de">🧭</span><div><b>Diagnóstico del Algoritmo Humano</b><small>Tu punto de partida, claro y medible.</small></div></div>
+      <div class="deliv"><span class="de">🗺️</span><div><b>Mapa de tus patrones de autosabotaje</b><small>Lo que te frena, por fin visible.</small></div></div>
+      <div class="deliv"><span class="de">❤️</span><div><b>Protocolo de gestión emocional</b><small>Cómo responder bajo presión.</small></div></div>
+      <div class="deliv"><span class="de">🧩</span><div><b>Sistema de toma de decisiones</b><small>Para decidir sin desgastarte.</small></div></div>
+      <div class="deliv"><span class="de">🤖</span><div><b>Copiloto de IA personalizado</b><small>Entrenado para seguir contigo.</small></div></div>
+      <div class="deliv"><span class="de">🚀</span><div><b>Plan de expansión de 90 días</b><small>Tu próximo nivel, con rumbo.</small></div></div>
     </div>
   </section>
 
@@ -421,10 +422,10 @@
       <div class="col yes">
         <h3>✦ Es para ti si…</h3>
         <ul>
-          <li><span class="m">✓</span><span>Tienes un negocio en funcionamiento, con clientes y trayectoria.</span></li>
-          <li><span class="m">✓</span><span>Reconoces el problema y quieres cambiar cómo piensas, sientes y lideras.</span></li>
-          <li><span class="m">✓</span><span>Estás dispuesto a entrenar y practicar, no solo a escuchar.</span></li>
-          <li><span class="m">✓</span><span>Tienes tiempo para participar y voluntad de invertir en ti.</span></li>
+          <li><span class="m">✓</span><span>Eres infoproductor, experto o empresario digital que ya factura de forma consolidada.</span></li>
+          <li><span class="m">✓</span><span>Tienes oferta validada, equipo y lanzamientos —pero sigues siendo el cuello de botella.</span></li>
+          <li><span class="m">✓</span><span>Tu facturación creció más rápido que tu capacidad de sostenerla sin desgastarte.</span></li>
+          <li><span class="m">✓</span><span>Quieres crecer sin seguir sacrificando tu tiempo, tu energía y tu vida.</span></li>
         </ul>
       </div>
       <div class="col no">
@@ -444,10 +445,10 @@
     <div class="price">
       <div class="sect-eyebrow">La inversión</div>
       <div class="amount">3,000<small> USD</small></div>
-      <p class="muted" style="margin-top:6px">El programa completo de 90 días.</p>
+      <p class="muted" style="margin-top:6px">La intervención privada completa de 30 días. Sin cuotas.</p>
       <div class="opts">
-        <div class="opt">3 mensualidades de <b>1,000 USD</b></div>
-        <div class="opt">o <b>2,700 USD</b> de contado</div>
+        <div class="opt">4 encuentros privados 1:1 + entrenamiento diario + metacoach de IA</div>
+        <div class="opt">Acompañamiento posterior <b>opcional</b>, cotizado aparte</div>
       </div>
       <a class="btn" data-cta="hc">Haz tu Human Check gratis →</a>
       <p class="trust">Primero el diagnóstico y una sesión estratégica para ver si hay encaje. Sin presión.</p>
@@ -501,7 +502,7 @@
     <details><summary>¿Necesito saber de IA?</summary><p>No. Parte del programa es justamente aprender a usar la IA con criterio, sin saturarte, para recuperar tiempo. Empezamos donde estás.</p></details>
     <details><summary>¿Cómo empiezo?</summary><p>Con el Human Check: un autodiagnóstico de 3 minutos. Según tu resultado, agendamos una sesión estratégica de 25-35 min para ver si hay encaje antes de cualquier compromiso.</p></details>
     <details><summary>¿Y si no es para mí?</summary><p>En la sesión estratégica lo vemos juntos con honestidad. Si no encajas, te lo digo y te oriento hacia lo que sí te sirve.</p></details>
-    <details><summary>¿En cuánto tiempo veo cambios?</summary><p>Depende de ti y de tu práctica. El programa dura 90 días y medimos tu avance en los días 1, 30, 60 y 90. No garantizo cifras ni plazos fijos.</p></details>
+    <details><summary>¿En cuánto tiempo veo cambios?</summary><p>Depende de ti y de tu práctica. La intervención dura 30 días y medimos tu avance en los días 1, 10, 20 y 30. No garantizo cifras ni plazos fijos.</p></details>
   </section>
 
   <!-- FINAL CTA -->
