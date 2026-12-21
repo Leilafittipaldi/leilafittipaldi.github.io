@@ -175,12 +175,19 @@
   .tcard .vlink:hover{color:var(--turq)}
 
   /* protagonista cases */
-  .protag{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;align-items:start}
-  .protag .pcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
-  .protag .pcard video,.protag .pcard img.pimg{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#000;display:block}
+  .protag{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+  .protag .pcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+  .protag .pcard video{width:100%;max-width:300px;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#000;display:block;margin:0 auto}
   .protag .pname{margin-top:12px;font-family:"League Spartan";font-weight:800;font-size:18px;color:var(--turq)}
   .protag .prole{color:var(--muted);font-size:13.5px}
-  .protag .pquote{font-style:italic;font-size:15.5px;margin:4px 0 12px;text-align:left}
+  .protag .pquote{font-style:italic;font-size:17px;line-height:1.5;margin:14px 0;text-align:center}
+  .coachees{margin-top:26px;text-align:center}
+  .coachees .clabel{color:var(--muted);font-size:14px;margin-bottom:18px;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+  .coachees .crow{display:flex;flex-wrap:wrap;justify-content:center;gap:26px}
+  .coachees .citem{width:110px}
+  .coachees .citem img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:2px solid var(--turq);background:#000;display:block;margin:0 auto}
+  .coachees .cname{margin-top:9px;font-family:"League Spartan";font-weight:800;font-size:15px;color:#fff;line-height:1.1}
+  .coachees .crole{color:var(--muted);font-size:12px;margin-top:2px}
   @media(max-width:700px){ .protag{grid-template-columns:1fr} }
 
   /* faq */
@@ -313,30 +320,19 @@
         <div class="prole">Referente del mundo digital · recomienda a Leila</div>
       </div>
       <div class="pcard">
-        <img class="pimg" src="img/razzetti-1a1.jpg" alt="Leila Fittipaldi en sesión 1 a 1 con Marcos Razzetti" width="600" height="1067" loading="lazy">
-        <div class="pname">Marcos Razzetti</div>
-        <div class="prole">Mentor y referente digital · trabajó 1:1 con Leila</div>
-      </div>
-      <div class="pcard">
-        <img class="pimg" src="img/duhalde-1a1.jpg" alt="Leila Fittipaldi en sesión 1 a 1 con Mateo Duhalde" width="600" height="1067" loading="lazy">
-        <div class="pname">Mateo Duhalde</div>
-        <div class="prole">Trabajó 1:1 con Leila</div>
-      </div>
-      <div class="pcard">
-        <img class="pimg" src="img/pino-1a1.jpg" alt="Leila Fittipaldi en sesión 1 a 1 con Miquel Pino" width="600" height="1067" loading="lazy">
-        <div class="pname">Miquel Pino</div>
-        <div class="prole">Trabajó 1:1 con Leila</div>
-      </div>
-      <div class="pcard">
-        <img class="pimg" src="img/distefano-1a1.jpg" alt="Leila Fittipaldi en sesión 1 a 1 con Lautaro Distefano" width="600" height="1065" loading="lazy">
-        <div class="pname">Lautaro Distefano</div>
-        <div class="prole">Trabajó 1:1 con Leila</div>
-      </div>
-      <div class="pcard" style="text-align:left;display:flex;flex-direction:column;justify-content:center">
-        <img src="img/martin-koncke.jpg" alt="Martín Koncke" width="400" height="400" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover">
+        <img src="img/martin-koncke.jpg" alt="Martín Koncke" width="400" height="400" loading="lazy" style="width:84px;height:84px;border-radius:50%;object-fit:cover;margin:0 auto">
         <p class="pquote">«Investigo el mercado y no conozco otra coach con tantos casos de éxito y tanta autoridad como Leila.»</p>
         <div class="pname" style="margin-top:0">Martín Koncke</div>
         <div class="prole">Estratega de negocios digitales</div>
+      </div>
+    </div>
+    <div class="coachees">
+      <div class="clabel">También trabajaron 1:1 con Leila</div>
+      <div class="crow">
+        <div class="citem"><img src="img/razzetti-face.jpg" alt="Marcos Razzetti" width="320" height="320" loading="lazy"><div class="cname">Marcos Razzetti</div><div class="crole">Mentor digital</div></div>
+        <div class="citem"><img src="img/duhalde-face.jpg" alt="Mateo Duhalde" width="320" height="320" loading="lazy"><div class="cname">Mateo Duhalde</div></div>
+        <div class="citem"><img src="img/pino-face.jpg" alt="Miquel Pino" width="320" height="320" loading="lazy"><div class="cname">Miquel Pino</div></div>
+        <div class="citem"><img src="img/distefano-face.jpg" alt="Lautaro Distefano" width="320" height="320" loading="lazy"><div class="cname">Lautaro Distefano</div></div>
       </div>
     </div>
   </section>
