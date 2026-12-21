@@ -37,7 +37,10 @@
     background-image:linear-gradient(var(--turq) 1px,transparent 1px),linear-gradient(90deg,var(--turq) 1px,transparent 1px);
     background-size:46px 46px;mask-image:radial-gradient(circle at 50% 12%,#000,transparent 70%)}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
-  h1,h2,h3,h4{font-family:"League Spartan",sans-serif;line-height:1.04;letter-spacing:-.01em}
+  h1,h2,h3,h4{font-family:"League Spartan",sans-serif;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+  /* reparto de líneas: titulares equilibrados, párrafos sin palabras huérfanas */
+  .painquote,.band-kicker{text-wrap:balance}
+  .sub,.sect-lead,.faq p,.price .muted,.offer p,.integrity li,.deliv small{text-wrap:pretty}
   .turq{color:var(--turq)} .gold{color:var(--gold)} .muted{color:var(--muted)}
   section{padding:54px 0}
   .sect-eyebrow{font-family:"League Spartan";font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:var(--turq);margin-bottom:10px;text-align:center}
