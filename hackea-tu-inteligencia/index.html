@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hackea tu Inteligencia — Leila Fittipaldi</title>
-<meta name="description" content="Ya escalaste tu negocio. ¿Cuándo vas a escalar tu inteligencia? Intervención privada 1:1 de 30 días para infoproductores y expertos digitales: entrena tus tres inteligencias (cognitiva, emocional y artificial) para que tu éxito no te cueste la vida.">
+<meta name="description" content="Lograste escalar tu negocio, pero aún no logras la paz que soñabas tener. Acompañamiento privado 1:1 de 30 días para infoproductores, mentores high ticket y coaches que ya facturan: entrena tus tres inteligencias para que tu éxito no te cueste la vida.">
 <meta property="og:title" content="Ya escalaste tu negocio. ¿Cuándo vas a escalar tu inteligencia?">
 <meta property="og:description" content="Que tu éxito no te cueste la vida. Intervención privada 1:1 de 30 días con Leila Fittipaldi para infoproductores que ya escalaron su negocio.">
 <meta property="og:type" content="website">
@@ -159,7 +159,7 @@
   .price .opt{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-size:15px}
   .price .opt b{color:var(--turq)}
 
-  /* integrity */
+  /* integrity / no-es-un-curso */
   .integrity{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
   .integrity .box{border:1px solid var(--line);border-radius:14px;padding:18px}
   .integrity h4{font-size:15px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;font-family:"League Spartan";font-weight:800}
@@ -173,6 +173,15 @@
   .tcard .who{margin-top:12px;font-weight:700;font-size:14px;color:var(--turq)}
   .tcard .vlink{margin-top:10px;font-size:12.5px;color:var(--muted);text-decoration:none;align-self:flex-start;border-bottom:1px solid var(--line)}
   .tcard .vlink:hover{color:var(--turq)}
+
+  /* protagonista cases */
+  .protag{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .protag .pcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+  .protag .pcard video,.protag .pcard img.pimg{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#000;display:block}
+  .protag .pname{margin-top:12px;font-family:"League Spartan";font-weight:800;font-size:18px;color:var(--turq)}
+  .protag .prole{color:var(--muted);font-size:13.5px}
+  .protag .pquote{font-style:italic;font-size:15.5px;margin:4px 0 12px;text-align:left}
+  @media(max-width:700px){ .protag{grid-template-columns:1fr} }
 
   /* faq */
   .faq details{border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px;background:var(--panel)}
@@ -218,39 +227,28 @@
   .portrait-badge b{display:block;font-family:"League Spartan";font-weight:800;font-size:15px;line-height:1.1}
   .portrait-badge span{color:var(--muted);font-size:12px}
 
-  /* full-bleed photo band */
-  .fullbleed{width:100vw;margin-left:calc(50% - 50vw)}
-  .band{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:40px;height:clamp(240px,44vw,440px)}
-  .band::before{content:"";position:absolute;inset:0;background:var(--bg) center 30%/cover no-repeat}
-  .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,16,14,0) 55%,rgba(5,16,14,.95) 100%)}
-  .bandstrip{width:100vw;margin-left:calc(50% - 50vw);margin-bottom:40px;background:var(--panel);border-bottom:1px solid var(--line)}
-  .band-inner{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:36px 22px;text-align:center}
-  .band-kicker{font-family:"League Spartan";font-weight:800;font-size:clamp(20px,4.2vw,30px);max-width:24ch;margin:0 auto 26px;line-height:1.1}
-  .bandstats{display:flex;gap:30px;justify-content:center;flex-wrap:wrap}
-  .bandstats div{text-align:center}
-  .bandstats b{display:block;color:var(--turq);font-family:"Bebas Neue";font-size:clamp(36px,9vw,54px);line-height:1}
-  .bandstats span{color:#cfeee6;font-size:13px}
-
-  /* custom intelligence icons */
-  .iicon{width:46px;height:46px;margin:0 auto 10px;display:block}
-  .icard.cog .iicon{color:var(--cog)} .icard.emo .iicon{color:var(--emo)} .icard.art .iicon{color:var(--art)}
-
-  /* phase connecting rail */
-  .phases{position:relative}
-  .phases::before{content:"";position:absolute;left:31px;top:46px;bottom:46px;width:2px;background:linear-gradient(var(--turq),var(--gold));opacity:.35}
-  .phase{position:relative}
-
   /* framed photo */
   .photoframe{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.4);margin-bottom:14px;position:relative}
   .photoframe img{display:block;width:100%;height:auto}
   .photoframe .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;background:linear-gradient(transparent,rgba(5,16,14,.85));font-size:13.5px;color:#cfeee6}
+
+  /* custom intelligence icons */
+  .iicon{width:46px;height:46px;margin:0 auto 10px;display:block}
+  .icard.cog .iicon{color:var(--cog)} .icard.emo .iicon{color:var(--emo)} .icard.art .iicon{color:var(--art)}
 
   @media(max-width:700px){
     .hero-grid{grid-template-columns:1fr !important;gap:6px;text-align:center}
     .hero-copy h1,.hero-copy .sub,.hero-copy .promise,.hero-copy .trust{text-align:center}
     .hero-copy .cta-row{justify-content:center}
     .hero-photo{order:-1;max-width:300px;margin:0 auto 10px}
+    .bio-grid{grid-template-columns:1fr !important}
+    .bio-grid .bio-img{max-width:300px;margin:0 auto}
   }
+
+  /* bio (quién es Leila) */
+  .bio-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center}
+  .bio-grid p{font-size:17px}
+  .bio-grid p+p{margin-top:14px}
 
   /* sticky bar */
   .sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(5,16,14,.92);
@@ -300,6 +298,56 @@
     </div>
   </header>
 
+  <!-- CASOS PROTAGONISTA -->
+  <section>
+    <div class="sect-eyebrow">Confían en ella</div>
+    <h2 class="sect-title">Referentes que <span class="turq">recomiendan a Leila</span></h2>
+    <p class="sect-lead">Quienes ya facturan fuerte no eligen a cualquiera. Estos son algunos de los que la eligieron a ella.</p>
+    <div class="protag">
+      <div class="pcard">
+        <video controls preload="none" playsinline poster="vid/recomendacion-mau-poster.jpg">
+          <source src="vid/recomendacion-mau.mp4" type="video/mp4">
+          Tu navegador no reproduce el video. <a href="vid/recomendacion-mau.mp4">Ábrelo aquí</a>.
+        </video>
+        <div class="pname">Mauricio Benoist</div>
+        <div class="prole">Referente del mundo digital · recomienda a Leila</div>
+      </div>
+      <div class="pcard" style="text-align:left;display:flex;flex-direction:column;justify-content:center">
+        <img src="img/martin-koncke.jpg" alt="Martín Koncke" width="400" height="400" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover">
+        <p class="pquote">«Investigo el mercado y no conozco otra coach con tantos casos de éxito y tanta autoridad como Leila.»</p>
+        <div class="pname" style="margin-top:0">Martín Koncke</div>
+        <div class="prole">Estratega de negocios digitales</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUIÉN -->
+  <section>
+    <div class="sect-eyebrow">¿Es para ti?</div>
+    <h2 class="sect-title">Esto no es para <span class="turq">cualquiera</span></h2>
+    <p class="sect-lead">Trabajo 1:1 con muy pocas personas al mes y soy selectiva. Si tu negocio todavía no factura de forma consolidada, este no es tu momento —te lo digo con respeto, y primero te conviene otro camino.</p>
+    <div class="fit">
+      <div class="col yes">
+        <h3>✦ Es para ti si eres…</h3>
+        <ul>
+          <li><span class="m">✓</span><span><b>Infoproductor o experto digital</b> que ya factura fuerte, pero carga todo sobre sus hombros.</span></li>
+          <li><span class="m">✓</span><span><b>Mentor high ticket</b> que entrena a miles… y necesita quién lo entrene a él.</span></li>
+          <li><span class="m">✓</span><span><b>Coach</b> consolidado que ya vive de su trabajo y quiere su siguiente nivel sin romperse.</span></li>
+          <li><span class="m">✓</span><span>Y, sobre todo, estás dispuesto a <b>comprometerte de verdad</b> y a hacer el trabajo.</span></li>
+        </ul>
+      </div>
+      <div class="col no">
+        <h3>✕ No es para ti si…</h3>
+        <ul>
+          <li><span class="m">✕</span><span>Tu negocio aún no factura de forma estable.</span></li>
+          <li><span class="m">✕</span><span>Buscas consultoría, que alguien opere tu empresa o te haga el embudo.</span></li>
+          <li><span class="m">✕</span><span>Buscas terapia o atención clínica.</span></li>
+          <li><span class="m">✕</span><span>No estás dispuesto a cambiar tus hábitos ni a practicar entre sesiones.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- IDENTIFICACIÓN -->
   <section>
     <p class="painquote">Emprendiste para ser libre. Ahora tienes un <span class="gold">jefe insoportable</span>: tú.</p>
@@ -316,12 +364,43 @@
     <p class="painquote" style="margin-top:36px">La pregunta no es cuánto más <span class="gold">haces</span>. Es <span class="turq">quién eres capaz de ser</span> para sostener tu próximo nivel: el <span class="gold">director</span> de tu negocio, no el que lo hace todo.</p>
   </section>
 
-  <!-- CONCEPTO / 3 INTELIGENCIAS -->
+  <!-- QUIÉN ES LEILA -->
   <section>
-    <div class="sect-eyebrow">El concepto</div>
-    <h2 class="sect-title">Tu <span class="turq">Algoritmo Humano</span></h2>
-    <p class="sect-lead"><b>¿Quién entrena al que entrena a miles?</b> En un mundo obsesionado con perfeccionar la inteligencia artificial, mi trabajo es potenciar la tuya. Entrenamos tres inteligencias, juntas y desde el día uno.</p>
-    <div class="concept-grid">
+    <div class="sect-eyebrow">Quién te acompaña</div>
+    <h2 class="sect-title">¿Quién es <span class="turq">Leila Fittipaldi</span>?</h2>
+    <div class="bio-grid">
+      <div class="bio-img">
+        <div class="photoframe">
+          <img src="img/leila-oficial.jpg" alt="Leila Fittipaldi, metacoach en inteligencia humana y artificial" width="1000" height="1465" loading="lazy">
+        </div>
+      </div>
+      <div>
+        <p>Soy <b>metacoach en inteligencia humana y artificial</b>. Llevo más de <b>13 años</b> formando líderes: he acompañado a <b>+1,000 personas en 27 países</b>, certificado a <b>cientos de coaches</b> con mi propio método y llenado escenarios de la conferencia a miles. Hotmart reconoció ese camino con el <b>Hotmart Black</b>.</p>
+        <p>Pero lo que de verdad me mueve no son los números. Es que quien ya transformó la vida de miles también tenga <span class="turq">quién lo sostenga a él</span>. Eso es lo que hago contigo, 1:1.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPTO / NO ES UN CURSO -->
+  <section>
+    <div class="sect-eyebrow">El método</div>
+    <h2 class="sect-title">Esto no es un curso ni una <span class="turq">mentoría más</span></h2>
+    <p class="sect-lead"><b>¿Quién entrena al que entrena a miles?</b> Ya transformaste cientos de vidas con tu trabajo. Aquí no trabajamos otro embudo: trabajamos en ti.</p>
+    <div class="integrity">
+      <div class="box no"><h4>Lo que NO es</h4><ul>
+        <li>· No es una mentoría de marketing ni el próximo embudo viral.</li>
+        <li>· No es un curso que ves una vez y archivas.</li>
+        <li>· No es motivación de fin de semana.</li>
+        <li>· No es crecer por fuera mientras por dentro te quemas.</li>
+      </ul></div>
+      <div class="box si"><h4>Lo que SÍ es</h4><ul>
+        <li>· Trabajo profundo 1:1, a tu medida, sobre cómo piensas, sientes y decides.</li>
+        <li>· Un sprint intensivo de 30 días diseñado solo para ti.</li>
+        <li>· Para quien ya factura y se compromete de verdad.</li>
+        <li>· El entrenamiento de tu Algoritmo Humano: tus tres inteligencias.</li>
+      </ul></div>
+    </div>
+    <div class="concept-grid" style="margin-top:34px">
       <div class="concept-img">
         <div class="photoframe">
           <img src="img/algoritmo-humano.jpg" alt="Algoritmo Humano: cerebro humano dorado, mitad robótica turquesa y corazón luminoso" width="432" height="703" loading="lazy">
@@ -340,45 +419,6 @@
           <svg class="iicon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="15" width="18" height="18" rx="3"/><rect x="21" y="21" width="6" height="6"/><line x1="18" y1="9" x2="18" y2="15"/><line x1="30" y1="9" x2="30" y2="15"/><line x1="18" y1="33" x2="18" y2="39"/><line x1="30" y1="33" x2="30" y2="39"/><line x1="9" y1="18" x2="15" y2="18"/><line x1="9" y1="30" x2="15" y2="30"/><line x1="33" y1="18" x2="39" y2="18"/><line x1="33" y1="30" x2="39" y2="30"/></svg>
           <div><h3>Artificial</h3><p>Criterio tecnológico, IA generativa y automatización para recuperar tiempo.</p></div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- QUIÉN ES LEILA -->
-  <section>
-    <div class="sect-eyebrow">Quién te acompaña</div>
-    <h2 class="sect-title">Leila <span class="turq">Fittipaldi</span></h2>
-    <p class="sect-lead">Metacoach en inteligencia humana y artificial. Llevo más de una década entrenando a quienes entrenan a miles: no desde la teoría, sino desde los resultados.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px">
-      <div class="deliv"><span class="de">🏆</span><div><b>13 años formando líderes</b><small>Trayectoria reconocida con el Hotmart Black.</small></div></div>
-      <div class="deliv"><span class="de">🌎</span><div><b>+1,000 personas en 27 países</b><small>Acompañadas en su transformación.</small></div></div>
-      <div class="deliv"><span class="de">🎓</span><div><b>Cientos de coaches certificados</b><small>Formados con su propio método.</small></div></div>
-      <div class="deliv"><span class="de">🎤</span><div><b>Escenarios llenos</b><small>De la conferencia a miles, al 1:1 contigo.</small></div></div>
-    </div>
-  </section>
-
-  <!-- PARA QUIÉN -->
-  <section>
-    <div class="sect-eyebrow">¿Es para ti?</div>
-    <h2 class="sect-title">Para quién sí, para quién no</h2>
-    <div class="fit">
-      <div class="col yes">
-        <h3>✦ Es para ti si…</h3>
-        <ul>
-          <li><span class="m">✓</span><span>Eres infoproductor, experto o empresario digital que ya factura de forma consolidada.</span></li>
-          <li><span class="m">✓</span><span>Tienes oferta validada, equipo y lanzamientos —pero sigues siendo el cuello de botella.</span></li>
-          <li><span class="m">✓</span><span>Tu facturación creció más rápido que tu capacidad de sostenerla sin desgastarte.</span></li>
-          <li><span class="m">✓</span><span>Quieres crecer sin seguir sacrificando tu tiempo, tu energía y tu vida.</span></li>
-        </ul>
-      </div>
-      <div class="col no">
-        <h3>✕ No es para ti si…</h3>
-        <ul>
-          <li><span class="m">✕</span><span>Buscas consultoría de negocios o que alguien opere tu empresa.</span></li>
-          <li><span class="m">✕</span><span>Buscas financiación o soluciones tecnológicas hechas por terceros.</span></li>
-          <li><span class="m">✕</span><span>Buscas terapia o atención clínica.</span></li>
-          <li><span class="m">✕</span><span>No quieres cambiar tus hábitos ni practicar entre sesiones.</span></li>
-        </ul>
       </div>
     </div>
   </section>
@@ -404,23 +444,12 @@
     </div>
   </section>
 
-  <!-- PRUEBA SOCIAL -->
+  <!-- MÁS HISTORIAS -->
   <section>
-    <div class="sect-eyebrow">Historias reales</div>
-    <h2 class="sect-title">Dueños de negocio que <span class="turq">trabajaron con Leila</span></h2>
-    <p class="sect-lead">No son testimoniales guionizados. Son personas que dejaron de cargar todo solas y volvieron a liderar —su negocio y su vida.</p>
-    <div style="max-width:300px;margin:0 auto 30px;text-align:center">
-      <video controls preload="none" playsinline poster="vid/recomendacion-mau-poster.jpg" style="width:100%;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);background:#000;display:block">
-        <source src="vid/recomendacion-mau.mp4" type="video/mp4">
-        Tu navegador no reproduce el video. <a href="vid/recomendacion-mau.mp4">Ábrelo aquí</a>.
-      </video>
-      <div style="margin-top:10px"><b style="color:var(--turq)">Mauricio Benoist</b><br><span class="muted" style="font-size:13px">Referente del mundo digital · recomienda a Leila</span></div>
-    </div>
-    <div style="max-width:500px;margin:0 auto 30px;display:flex;align-items:flex-start;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px">
-      <img src="img/martin-koncke.jpg" alt="Martín Koncke" width="400" height="400" loading="lazy" style="width:64px;height:64px;border-radius:50%;object-fit:cover;flex:0 0 auto">
-      <div style="text-align:left"><p style="margin:0 0 8px;font-style:italic">«Investigo el mercado y no conozco otra coach con tantos casos de éxito y tanta autoridad como Leila.»</p><b style="color:var(--turq)">Martín Koncke</b><br><span class="muted" style="font-size:13px">Estratega de negocios digitales</span></div>
-    </div>
-    <div style="max-width:520px;margin:34px auto 0">
+    <div class="sect-eyebrow">Más historias reales</div>
+    <h2 class="sect-title">Personas que <span class="turq">volvieron a liderar</span></h2>
+    <p class="sect-lead">No son testimoniales guionizados. Son personas que dejaron de cargar todo solas —su negocio y su vida.</p>
+    <div style="max-width:520px;margin:0 auto 30px">
       <img src="img/fui-su-coach.jpg" alt="Collage de personas que Leila Fittipaldi ha acompañado como coach" width="1080" height="1230" loading="lazy" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block">
     </div>
     <div class="testi">
