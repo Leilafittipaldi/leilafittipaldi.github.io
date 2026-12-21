@@ -175,7 +175,7 @@
   .tcard .vlink:hover{color:var(--turq)}
 
   /* protagonista cases */
-  .protag{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .protag{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;align-items:start}
   .protag .pcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
   .protag .pcard video,.protag .pcard img.pimg{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#000;display:block}
   .protag .pname{margin-top:12px;font-family:"League Spartan";font-weight:800;font-size:18px;color:var(--turq)}
@@ -311,6 +311,11 @@
         </video>
         <div class="pname">Mauricio Benoist</div>
         <div class="prole">Referente del mundo digital · recomienda a Leila</div>
+      </div>
+      <div class="pcard">
+        <img class="pimg" src="img/razzetti-1a1.jpg" alt="Leila Fittipaldi en sesión 1 a 1 con Marcos Razzetti" width="600" height="1067" loading="lazy">
+        <div class="pname">Marcos Razzetti</div>
+        <div class="prole">Mentor y referente digital · trabajó 1:1 con Leila</div>
       </div>
       <div class="pcard" style="text-align:left;display:flex;flex-direction:column;justify-content:center">
         <img src="img/martin-koncke.jpg" alt="Martín Koncke" width="400" height="400" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover">
