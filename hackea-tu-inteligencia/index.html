@@ -212,6 +212,9 @@
   @media(min-width:701px){ .coachees .crow .citem:last-child:nth-child(2n+1){grid-column:1 / -1;max-width:calc(50% - 9px);margin-inline:auto} }
   .coachees .sesion-video{max-width:300px;margin:34px auto 0;text-align:center}
   .coachees .sesion-video video{width:100%;aspect-ratio:396/516;object-fit:cover;border-radius:16px;border:1px solid var(--line);background:#000;display:block}
+  .pillars{display:flex;flex-wrap:wrap;gap:10px 18px;margin:16px 0 4px;font-family:"League Spartan";font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:14px}
+  .pillars span{position:relative;color:#fff;padding-left:18px}
+  .pillars span::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:8px;height:8px;border-radius:50%;background:var(--turq)}
   @media(max-width:700px){ .protag{grid-template-columns:1fr} .coachees .crow{grid-template-columns:1fr;max-width:440px} }
 
   /* faq */
@@ -313,8 +316,9 @@
     <div class="hero-grid">
       <div class="hero-copy">
         <span class="pill">Private Experience · 3 meses · 1:1</span>
-        <h1 style="text-transform:uppercase">Lograste escalar tu negocio, pero aún no logras la <span class="turq">paz</span> que soñabas tener.</h1>
-        <p class="sub">Un acompañamiento personalizado 1 a 1 para que no tengas que elegir entre <b>seguir escalando</b> o <b>disfrutar</b>.</p>
+        <h1 style="text-transform:uppercase">No tienes que elegir.<br>Puedes ser el que <span class="turq">lo tiene todo</span>.</h1>
+        <p class="sub">Seguir creciendo, dejar un <b>legado</b> y tener <b>tiempo</b> para los tuyos —sin que tu éxito te cueste la vida.</p>
+        <div class="pillars"><span>Crecimiento</span><span>Legado</span><span>Tiempo</span></div>
         <div class="cta-row">
           <a class="btn" data-cta="call">Agenda tu sesión estratégica →</a>
         </div>
