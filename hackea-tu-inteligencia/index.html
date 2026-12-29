@@ -189,8 +189,18 @@
   .coachees{margin-top:26px;text-align:center}
   .coachees .clabel{color:var(--muted);font-size:14px;margin-bottom:18px;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
   .coachees .crow{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:780px;margin:0 auto}
-  .coachees .citem{width:100%}
-  .coachees .citem img{width:100%;height:auto;aspect-ratio:1136/560;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#000;display:block}
+  .coachees .citem{width:100%;margin:0}
+  .coachees .citem .call{background:#141d1b;border:1px solid var(--line);border-radius:16px;padding:8px 8px 9px;position:relative}
+  .coachees .citem .callbar{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);padding:2px 4px 7px;letter-spacing:.05em;text-transform:uppercase;font-weight:700}
+  .coachees .citem .callbar .dot{width:7px;height:7px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 0 3px rgba(255,90,90,.16)}
+  .coachees .citem .screen{position:relative;line-height:0}
+  .coachees .citem .screen img{width:100%;height:auto;aspect-ratio:1136/560;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#000;display:block}
+  .coachees .citem .tag{position:absolute;bottom:8px;font-size:11px;font-weight:700;color:#fff;background:rgba(0,0,0,.58);padding:3px 8px;border-radius:7px}
+  .coachees .citem .tag-l{left:8px}
+  .coachees .citem .tag-r{right:8px}
+  .coachees .citem .ctrls{display:flex;justify-content:center;gap:9px;padding:9px 0 1px}
+  .coachees .citem .ctrls i{width:23px;height:23px;border-radius:50%;background:#2b3a36;display:inline-block}
+  .coachees .citem .ctrls i.hang{background:#ff4d4d;width:33px;border-radius:11px}
   .coachees .cname{margin-top:9px;font-family:"League Spartan";font-weight:800;font-size:15px;color:#fff;line-height:1.1}
   .coachees .crole{color:var(--muted);font-size:12px;margin-top:2px}
   .protag-solo{grid-template-columns:minmax(0,360px);justify-content:center}
@@ -334,10 +344,10 @@
     <div class="coachees">
       <div class="clabel">Sesiones 1:1 reales con Leila</div>
       <div class="crow">
-        <div class="citem"><img src="img/sesion-razzetti.jpg" alt="Sesión 1:1 de Leila con Marcos Razzetti" width="1136" height="560" loading="lazy"><div class="cname">Marcos Razzetti</div><div class="crole">Mentor digital</div></div>
-        <div class="citem"><img src="img/sesion-duhalde.jpg" alt="Sesión 1:1 de Leila con Mateo Duhalde" width="1136" height="560" loading="lazy"><div class="cname">Mateo Duhalde</div></div>
-        <div class="citem"><img src="img/sesion-pino.jpg" alt="Sesión 1:1 de Leila con Miquel Pino" width="1136" height="560" loading="lazy"><div class="cname">Miquel Pino</div></div>
-        <div class="citem"><img src="img/sesion-distefano.jpg" alt="Sesión 1:1 de Leila con Lautaro Distefano" width="1136" height="560" loading="lazy"><div class="cname">Lautaro Distefano</div></div>
+        <figure class="citem"><div class="call"><div class="callbar"><span class="dot"></span>En sesión 1:1</div><div class="screen"><img src="img/sesion-razzetti.jpg" alt="Sesión 1:1 por videollamada de Leila con Marcos Razzetti" width="1136" height="560" loading="lazy"><span class="tag tag-l">Marcos Razzetti</span><span class="tag tag-r">Leila</span></div><div class="ctrls"><i></i><i></i><i class="hang"></i></div></div><div class="cname">Marcos Razzetti</div><div class="crole">Mentor digital</div></figure>
+        <figure class="citem"><div class="call"><div class="callbar"><span class="dot"></span>En sesión 1:1</div><div class="screen"><img src="img/sesion-duhalde.jpg" alt="Sesión 1:1 por videollamada de Leila con Mateo Duhalde" width="1136" height="560" loading="lazy"><span class="tag tag-l">Mateo Duhalde</span><span class="tag tag-r">Leila</span></div><div class="ctrls"><i></i><i></i><i class="hang"></i></div></div><div class="cname">Mateo Duhalde</div><div class="crole">Mentor digital</div></figure>
+        <figure class="citem"><div class="call"><div class="callbar"><span class="dot"></span>En sesión 1:1</div><div class="screen"><img src="img/sesion-pino.jpg" alt="Sesión 1:1 por videollamada de Leila con Miquel Pino" width="1136" height="560" loading="lazy"><span class="tag tag-l">Miquel Pino</span><span class="tag tag-r">Leila</span></div><div class="ctrls"><i></i><i></i><i class="hang"></i></div></div><div class="cname">Miquel Pino</div><div class="crole">Mentor digital</div></figure>
+        <figure class="citem"><div class="call"><div class="callbar"><span class="dot"></span>En sesión 1:1</div><div class="screen"><img src="img/sesion-distefano.jpg" alt="Sesión 1:1 por videollamada de Leila con Lautaro Distefano" width="1136" height="560" loading="lazy"><span class="tag tag-l">Lautaro Distefano</span><span class="tag tag-r">Leila</span></div><div class="ctrls"><i></i><i></i><i class="hang"></i></div></div><div class="cname">Lautaro Distefano</div><div class="crole">Mentor digital</div></figure>
       </div>
       <figure class="coachees-quote">
         <img src="img/martin-koncke.jpg" alt="Martín Koncke" width="400" height="400" loading="lazy">
