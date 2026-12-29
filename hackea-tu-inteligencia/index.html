@@ -210,6 +210,8 @@
   .coachees-quote figcaption{color:var(--muted);font-size:14px}
   .coachees-quote figcaption b{color:var(--turq);font-family:"League Spartan";font-weight:800;font-size:16px;display:block;margin-bottom:2px}
   @media(min-width:701px){ .coachees .crow .citem:last-child:nth-child(2n+1){grid-column:1 / -1;max-width:calc(50% - 9px);margin-inline:auto} }
+  .coachees .sesion-video{max-width:300px;margin:34px auto 0;text-align:center}
+  .coachees .sesion-video video{width:100%;aspect-ratio:396/516;object-fit:cover;border-radius:16px;border:1px solid var(--line);background:#000;display:block}
   @media(max-width:700px){ .protag{grid-template-columns:1fr} .coachees .crow{grid-template-columns:1fr;max-width:440px} }
 
   /* faq */
@@ -356,6 +358,14 @@
         <blockquote>«Investigo el mercado y no conozco otra coach con tantos casos de éxito y tanta autoridad como Leila.»</blockquote>
         <figcaption><b>Martín Koncke</b>Estratega de negocios digitales</figcaption>
       </figure>
+      <div class="sesion-video">
+        <video controls preload="none" playsinline poster="vid/sesion-donguz-poster.jpg">
+          <source src="vid/sesion-donguz.mp4" type="video/mp4">
+          Tu navegador no reproduce el video. <a href="vid/sesion-donguz.mp4">Ábrelo aquí</a>.
+        </video>
+        <div class="cname">Sesión 1:1 con Don Guz</div>
+        <div class="crole">Coaching online · en vivo</div>
+      </div>
     </div>
   </section>
 
