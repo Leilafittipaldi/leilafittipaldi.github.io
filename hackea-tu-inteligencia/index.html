@@ -183,12 +183,12 @@
   .protag .pquote{font-style:italic;font-size:17px;line-height:1.5;margin:14px 0;text-align:center}
   .coachees{margin-top:26px;text-align:center}
   .coachees .clabel{color:var(--muted);font-size:14px;margin-bottom:18px;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
-  .coachees .crow{display:flex;flex-wrap:wrap;justify-content:center;gap:26px}
-  .coachees .citem{width:244px;max-width:100%}
-  .coachees .citem img{width:232px;height:232px;border-radius:50%;object-fit:cover;border:3px solid var(--turq);background:#000;display:block;margin:0 auto}
+  .coachees .crow{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:780px;margin:0 auto}
+  .coachees .citem{width:100%}
+  .coachees .citem img{width:100%;height:auto;aspect-ratio:1136/560;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#000;display:block}
   .coachees .cname{margin-top:9px;font-family:"League Spartan";font-weight:800;font-size:15px;color:#fff;line-height:1.1}
   .coachees .crole{color:var(--muted);font-size:12px;margin-top:2px}
-  @media(max-width:700px){ .protag{grid-template-columns:1fr} }
+  @media(max-width:700px){ .protag{grid-template-columns:1fr} .coachees .crow{grid-template-columns:1fr;max-width:440px} }
 
   /* faq */
   .faq details{border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px;background:var(--panel)}
@@ -327,12 +327,12 @@
       </div>
     </div>
     <div class="coachees">
-      <div class="clabel">También trabajaron 1:1 con Leila</div>
+      <div class="clabel">Sesiones 1:1 reales con Leila</div>
       <div class="crow">
-        <div class="citem"><img src="img/razzetti-face.jpg" alt="Marcos Razzetti" width="320" height="320" loading="lazy"><div class="cname">Marcos Razzetti</div><div class="crole">Mentor digital</div></div>
-        <div class="citem"><img src="img/duhalde-face.jpg" alt="Mateo Duhalde" width="320" height="320" loading="lazy"><div class="cname">Mateo Duhalde</div></div>
-        <div class="citem"><img src="img/pino-face.jpg" alt="Miquel Pino" width="320" height="320" loading="lazy"><div class="cname">Miquel Pino</div></div>
-        <div class="citem"><img src="img/distefano-face.jpg" alt="Lautaro Distefano" width="320" height="320" loading="lazy"><div class="cname">Lautaro Distefano</div></div>
+        <div class="citem"><img src="img/sesion-razzetti.jpg" alt="Sesión 1:1 de Leila con Marcos Razzetti" width="1136" height="560" loading="lazy"><div class="cname">Marcos Razzetti</div><div class="crole">Mentor digital</div></div>
+        <div class="citem"><img src="img/sesion-duhalde.jpg" alt="Sesión 1:1 de Leila con Mateo Duhalde" width="1136" height="560" loading="lazy"><div class="cname">Mateo Duhalde</div></div>
+        <div class="citem"><img src="img/sesion-pino.jpg" alt="Sesión 1:1 de Leila con Miquel Pino" width="1136" height="560" loading="lazy"><div class="cname">Miquel Pino</div></div>
+        <div class="citem"><img src="img/sesion-distefano.jpg" alt="Sesión 1:1 de Leila con Lautaro Distefano" width="1136" height="560" loading="lazy"><div class="cname">Lautaro Distefano</div></div>
       </div>
     </div>
   </section>
