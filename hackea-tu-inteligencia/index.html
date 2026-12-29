@@ -188,6 +188,12 @@
   .coachees .citem img{width:100%;height:auto;aspect-ratio:1136/560;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#000;display:block}
   .coachees .cname{margin-top:9px;font-family:"League Spartan";font-weight:800;font-size:15px;color:#fff;line-height:1.1}
   .coachees .crole{color:var(--muted);font-size:12px;margin-top:2px}
+  .protag-solo{grid-template-columns:minmax(0,360px);justify-content:center}
+  .coachees-quote{max-width:620px;margin:34px auto 0;text-align:center;border-top:1px solid var(--line);padding-top:28px}
+  .coachees-quote img{width:66px;height:66px;border-radius:50%;object-fit:cover;margin:0 auto 12px;display:block;border:2px solid var(--turq)}
+  .coachees-quote blockquote{font-style:italic;font-size:17px;line-height:1.5;margin:0 0 12px}
+  .coachees-quote figcaption{color:var(--muted);font-size:14px}
+  .coachees-quote figcaption b{color:var(--turq);font-family:"League Spartan";font-weight:800;font-size:16px;display:block;margin-bottom:2px}
   @media(max-width:700px){ .protag{grid-template-columns:1fr} .coachees .crow{grid-template-columns:1fr;max-width:440px} }
 
   /* faq */
@@ -310,7 +316,7 @@
     <div class="sect-eyebrow">Confían en ella</div>
     <h2 class="sect-title">Referentes que <span class="turq">recomiendan a Leila</span></h2>
     <p class="sect-lead">Quienes ya facturan fuerte no eligen a cualquiera. Estos son algunos de los que la eligieron a ella.</p>
-    <div class="protag">
+    <div class="protag protag-solo">
       <div class="pcard">
         <video controls preload="none" playsinline poster="vid/recomendacion-mau-poster.jpg">
           <source src="vid/recomendacion-mau.mp4" type="video/mp4">
@@ -318,12 +324,6 @@
         </video>
         <div class="pname">Mauricio Benoist</div>
         <div class="prole">Referente del mundo digital · recomienda a Leila</div>
-      </div>
-      <div class="pcard">
-        <img src="img/martin-koncke.jpg" alt="Martín Koncke" width="400" height="400" loading="lazy" style="width:84px;height:84px;border-radius:50%;object-fit:cover;margin:0 auto">
-        <p class="pquote">«Investigo el mercado y no conozco otra coach con tantos casos de éxito y tanta autoridad como Leila.»</p>
-        <div class="pname" style="margin-top:0">Martín Koncke</div>
-        <div class="prole">Estratega de negocios digitales</div>
       </div>
     </div>
     <div class="coachees">
@@ -334,6 +334,11 @@
         <div class="citem"><img src="img/sesion-pino.jpg" alt="Sesión 1:1 de Leila con Miquel Pino" width="1136" height="560" loading="lazy"><div class="cname">Miquel Pino</div></div>
         <div class="citem"><img src="img/sesion-distefano.jpg" alt="Sesión 1:1 de Leila con Lautaro Distefano" width="1136" height="560" loading="lazy"><div class="cname">Lautaro Distefano</div></div>
       </div>
+      <figure class="coachees-quote">
+        <img src="img/martin-koncke.jpg" alt="Martín Koncke" width="400" height="400" loading="lazy">
+        <blockquote>«Investigo el mercado y no conozco otra coach con tantos casos de éxito y tanta autoridad como Leila.»</blockquote>
+        <figcaption><b>Martín Koncke</b>Estratega de negocios digitales</figcaption>
+      </figure>
     </div>
   </section>
 
