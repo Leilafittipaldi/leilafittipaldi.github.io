@@ -68,15 +68,24 @@ nav .inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-item
 .head h1{font-family:var(--cond);font-weight:400;font-size:clamp(2.4rem,7vw,4rem);line-height:1;letter-spacing:.01em;text-transform:uppercase;margin-bottom:14px}
 .head h1 .tq{color:var(--turquoise)}
 .head p{color:#d4d7d9;font-size:1.08rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:14px 0 70px}
-.card{display:flex;flex-direction:column;background:var(--dark2);border:1px solid rgba(42,250,210,.14);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-4px);border-color:rgba(42,250,210,.5)}
-.card .thumb{aspect-ratio:16/9;width:100%;object-fit:cover;background:#000}
-.card .c-body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
-.card .tag{font-family:var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--turquoise);font-size:.85rem;margin-bottom:8px}
-.card h2{font-family:var(--cond);font-weight:400;font-size:1.5rem;line-height:1.05;letter-spacing:.02em;text-transform:uppercase;color:#fff;margin-bottom:10px}
-.card p{color:#c3c6c9;font-size:.95rem;flex:1}
-.card .more{margin-top:14px;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:.82rem;color:var(--turquoise)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:30px 20px;padding:14px 0 70px}
+.card{display:flex;flex-direction:column;background:transparent;border:0;border-radius:12px;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.thumb-wrap{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.card .thumb{width:100%;height:100%;object-fit:cover;display:block}
+.card .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;background:rgba(0,0,0,.22);transition:opacity .2s}
+.card:hover .play{opacity:1}
+.card .play i{width:58px;height:58px;border-radius:50%;background:#f00;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+.card .play i::after{content:'';border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.card .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.85);color:#fff;font-size:.78rem;font-weight:700;padding:2px 7px;border-radius:5px;letter-spacing:.02em}
+.card .c-body{padding:12px 2px 0;display:flex;flex-direction:column;flex:1}
+.card .tag{font-family:var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--turquoise);font-size:.8rem;margin-bottom:6px}
+.card h2{font-family:var(--cond);font-weight:400;font-size:1.32rem;line-height:1.08;letter-spacing:.02em;text-transform:uppercase;color:#fff;margin-bottom:8px}
+.card p{color:#aeb1b4;font-size:.9rem;flex:1}
+.card .chan{display:flex;align-items:center;gap:8px;margin-top:12px}
+.card .chan .dot{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--turquoise),#11b89a);flex:0 0 auto}
+.card .chan span{font-size:.82rem;color:#c3c6c9;font-weight:600}
+.card .chan .more{margin:0 0 0 auto;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:.78rem;color:var(--turquoise)}
 footer{border-top:1px solid rgba(42,250,210,.12);padding:28px 0;color:var(--gray);font-size:.85rem}
 footer .inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 footer a{color:var(--gray)}
@@ -107,57 +116,81 @@ footer a:hover{color:var(--turquoise)}
 <main class="container">
   <div class="grid">
     <a class="card" href="/blog/que-es-el-coaching/">
-      <img class="thumb" src="https://i.ytimg.com/vi/eEYWOrrd4Xs/maxresdefault.jpg" alt="¿Qué es el coaching y para qué sirve?" loading="lazy" width="1280" height="720">
+      <div class="thumb-wrap">
+        <img class="thumb" src="https://i.ytimg.com/vi/eEYWOrrd4Xs/maxresdefault.jpg" alt="¿Qué es el coaching y para qué sirve?" loading="lazy" width="1280" height="720">
+        <span class="dur">3:03</span>
+        <span class="play"><i></i></span>
+      </div>
       <div class="c-body">
         <span class="tag">Coaching</span>
         <h2>¿Qué es el coaching y para qué sirve?</h2>
         <p>El coaching no trabaja tu problema externo, sino tu conversación interna: las interpretaciones que definen cómo actúas.</p>
-        <span class="more">Leer →</span>
+        <div class="chan"><span class="dot"></span><span>Leila Fittipaldi</span><span class="more">Ver →</span></div>
       </div>
     </a>
     <a class="card" href="/blog/tipos-de-coaching/">
-      <img class="thumb" src="https://i.ytimg.com/vi/aNqd6QSGJ70/maxresdefault.jpg" alt="Tipos de coaching: ¿cuál es para ti?" loading="lazy" width="1280" height="720">
+      <div class="thumb-wrap">
+        <img class="thumb" src="https://i.ytimg.com/vi/aNqd6QSGJ70/maxresdefault.jpg" alt="Tipos de coaching: ¿cuál es para ti?" loading="lazy" width="1280" height="720">
+        <span class="dur">6:08</span>
+        <span class="play"><i></i></span>
+      </div>
       <div class="c-body">
         <span class="tag">Coaching</span>
         <h2>Tipos de coaching: ¿cuál es para ti?</h2>
         <p>Coach emocional, de vida, transformacional, ontológico, PNL o ejecutivo: cuáles son nichos y cuáles metodologías, y cómo elegir.</p>
-        <span class="more">Leer →</span>
+        <div class="chan"><span class="dot"></span><span>Leila Fittipaldi</span><span class="more">Ver →</span></div>
       </div>
     </a>
     <a class="card" href="/blog/coach-transformacional/">
-      <img class="thumb" src="https://i.ytimg.com/vi/7uK70ZG0Ixs/maxresdefault.jpg" alt="¿Qué hace un coach transformacional?" loading="lazy" width="1280" height="720">
+      <div class="thumb-wrap">
+        <img class="thumb" src="https://i.ytimg.com/vi/7uK70ZG0Ixs/maxresdefault.jpg" alt="¿Qué hace un coach transformacional?" loading="lazy" width="1280" height="720">
+        <span class="dur">3:17</span>
+        <span class="play"><i></i></span>
+      </div>
       <div class="c-body">
         <span class="tag">Coaching</span>
         <h2>¿Qué hace un coach transformacional?</h2>
         <p>Te confronta para que seas tu mejor versión en todas tus áreas de vida. Qué hace, cómo trabaja y por qué cambia todo.</p>
-        <span class="more">Leer →</span>
+        <div class="chan"><span class="dot"></span><span>Leila Fittipaldi</span><span class="more">Ver →</span></div>
       </div>
     </a>
     <a class="card" href="/blog/cuanto-gana-un-coach/">
-      <img class="thumb" src="https://i.ytimg.com/vi/X-mBLcvYN6E/maxresdefault.jpg" alt="¿Cuánto gana un coach? ¿Vale la pena certificarse?" loading="lazy" width="1280" height="720">
+      <div class="thumb-wrap">
+        <img class="thumb" src="https://i.ytimg.com/vi/X-mBLcvYN6E/maxresdefault.jpg" alt="¿Cuánto gana un coach? ¿Vale la pena certificarse?" loading="lazy" width="1280" height="720">
+        <span class="dur">4:26</span>
+        <span class="play"><i></i></span>
+      </div>
       <div class="c-body">
         <span class="tag">Ser coach</span>
         <h2>¿Cuánto gana un coach? ¿Vale la pena certificarse?</h2>
         <p>Los números reales: desde 25 USD por sesión hasta 4.000 USD al mes, y de qué depende de verdad.</p>
-        <span class="more">Leer →</span>
+        <div class="chan"><span class="dot"></span><span>Leila Fittipaldi</span><span class="more">Ver →</span></div>
       </div>
     </a>
     <a class="card" href="/blog/requisitos-para-ser-coach/">
-      <img class="thumb" src="https://i.ytimg.com/vi/2xvsrJAsfDg/maxresdefault.jpg" alt="Requisitos para ser coach" loading="lazy" width="1280" height="720">
+      <div class="thumb-wrap">
+        <img class="thumb" src="https://i.ytimg.com/vi/2xvsrJAsfDg/maxresdefault.jpg" alt="Requisitos para ser coach" loading="lazy" width="1280" height="720">
+        <span class="dur">7:04</span>
+        <span class="play"><i></i></span>
+      </div>
       <div class="c-body">
         <span class="tag">Ser coach</span>
         <h2>Requisitos para ser coach: ¿qué necesitas?</h2>
         <p>Las cualidades reales, por qué hay que estudiar la metodología y el hábito que separa a los que prosperan.</p>
-        <span class="more">Leer →</span>
+        <div class="chan"><span class="dot"></span><span>Leila Fittipaldi</span><span class="more">Ver →</span></div>
       </div>
     </a>
     <a class="card" href="/blog/duracion-certificacion-coaching/">
-      <img class="thumb" src="https://i.ytimg.com/vi/N_puj2nR5Fw/maxresdefault.jpg" alt="¿Cuánto dura la certificación de coaching?" loading="lazy" width="1280" height="720">
+      <div class="thumb-wrap">
+        <img class="thumb" src="https://i.ytimg.com/vi/N_puj2nR5Fw/maxresdefault.jpg" alt="¿Cuánto dura la certificación de coaching?" loading="lazy" width="1280" height="720">
+        <span class="dur">4:28</span>
+        <span class="play"><i></i></span>
+      </div>
       <div class="c-body">
         <span class="tag">Ser coach</span>
         <h2>¿Cuánto dura la certificación de coaching?</h2>
         <p>De 6 meses a 2 años según la escuela, el temario completo y por qué la práctica lo es todo.</p>
-        <span class="more">Leer →</span>
+        <div class="chan"><span class="dot"></span><span>Leila Fittipaldi</span><span class="more">Ver →</span></div>
       </div>
     </a>
   </div>
